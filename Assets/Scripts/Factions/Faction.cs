@@ -20,6 +20,8 @@ public enum Nation
 
 public class Faction : MonoBehaviour
 {
+    [SerializeField] private int money = 1000;
+    public int Money { get => money; set => money = Mathf.Max(0, value); }
     [SerializeField]
     private Nation nation;
     public Nation Nation { get { return nation; } }

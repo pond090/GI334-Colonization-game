@@ -2,8 +2,11 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class GameManager : MonoBehaviour
+public partial class GameManager : MonoBehaviour
 {
+    [SerializeField] private ProductData[] productData = new ProductData[16];
+    public ProductData[] ProductData => productData;
+
     [SerializeField]
     private Grid grid;
 
@@ -73,6 +76,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField]
     private int gameTurn = 1;
+    private int lastAccumulatedTurn = -1;
     public int GameTurn { get { return gameTurn; } set { gameTurn = value; } }
 
     [SerializeField]
@@ -124,14 +128,21 @@ public class GameManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        if (!playerTurn || Keyboard.current == null) return;
+        if (DialogManager.instance != null && DialogManager.instance.IsOpen) return;
+        if (Keyboard.current.eKey.wasPressedThisFrame) { UIManager.instance.ToggleEuropePanel(!UIManager.instance.IsEuropeOpen); return; }
+        if (Keyboard.current.backspaceKey.wasPressedThisFrame)
+        {
+            Endturn();
+            return;
+        }
+        if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
         if (Keyboard.current.iKey.wasPressedThisFrame)
             ToggleHexText();
 
         if (Keyboard.current.tabKey.wasPressedThisFrame)
             SelectNextPlayerUnit();
 
-        if (Keyboard.current.backspaceKey.wasPressedThisFrame)
-            Endturn();
     }
 
     private void GenerateAllHexes()
@@ -187,14 +198,13 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFaction()
     {
-        int i = 3; //Netherland
+        int i = Mathf.Clamp(Settings.playerNationId, 0, 4);
         playerFaction = factions[i];
     }
 
-    private void GenerateEuropeanShip(Faction faction)
+    private void GenerateEuropeanShip(Faction faction, int y)
     {
         int x = WIDTH - 1; //near right edge of a map
-        int y = Random.Range(0, HEIGHT);
         Hex hex = allHexes[x, y];
 
         GameObject obj = Instantiate(navalUnitPrefab, hex.Pos, Quaternion.identity, faction.UnitParent);
@@ -203,6 +213,7 @@ public class GameManager : MonoBehaviour
         ship.UnitInit(this, faction, navalUnitData[0]); //Caravel
         ship.SetupPosition(hex);
         faction.Units.Add(ship); //First Unit of European nations is a ship
+        hex.UnitsInHex.Add(ship);
 
         if (faction == playerFaction)
         {
@@ -217,7 +228,10 @@ public class GameManager : MonoBehaviour
     {
         for (int i = 0; i < 5; i++)
         {
-            GenerateEuropeanShip(factions[i]);
+            // Separate starting sea lanes so the five nations do not spawn on one hex.
+            int interval = HEIGHT / 5;
+            int y = i * interval + Random.Range(1, interval - 1);
+            GenerateEuropeanShip(factions[i], y);
         }
     }
 
@@ -241,6 +255,7 @@ public class GameManager : MonoBehaviour
 
     public void ClearDarkFogAroundUnit(Unit unit)
     {
+        if (unit == null || unit.CurHex == null) return;
         unit.CurHex.DiscoverHex();
 
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, unit.CurHex);
@@ -255,6 +270,8 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerUnit(Unit unit)
     {
+        if (unit == null || unit.CurHex == null || unit.UnitStatus == UnitStatus.WorkInField || unit.UnitStatus == UnitStatus.WorkInTown)
+            return;
         if (curUnit != null)
         {
             ClearToggleBorder(curUnit);
@@ -268,6 +285,7 @@ public class GameManager : MonoBehaviour
         unit.SetUnitToFrontLayerOrder();
 
         curUnit = unit;
+        HideOtherLandUnits(unit);
         //UpdateCanGoHex();
 
         FocusPlayerUnit(curUnit);
@@ -276,6 +294,7 @@ public class GameManager : MonoBehaviour
 
     public bool CheckIfHexIsAdjacent(Hex centerHex, Hex targetHex)
     {
+        if (centerHex == null || targetHex == null) return false;
         List<Hex> adjHexes = HexCalculator.GetHexAround(allHexes, centerHex);
 
         return (adjHexes.Contains(targetHex)) ? true : false;
@@ -380,6 +399,7 @@ public class GameManager : MonoBehaviour
 
         faction.Units.Add(unit);
         ship.Passengers.Add(unit);
+        hex.UnitsInHex.Add(unit);
     }
 
     private void GenerateAllEuropeanExplorerUnits()
@@ -410,14 +430,16 @@ public class GameManager : MonoBehaviour
 
     private void SelectNextPlayerUnit()
     {
-        int i = FindIndexOfCurUnit();
-        i++;
-
-        if (i >= playerFaction.Units.Count)
-            i = 0;
-
-        SelectPlayerUnit(playerFaction.Units[i]);
-        CameraController.instance.MoveCamera(curUnit.transform.position);
+        int count = playerFaction.Units.Count;
+        int start = FindIndexOfCurUnit();
+        for (int offset = 1; offset <= count; offset++)
+        {
+            Unit next = playerFaction.Units[(start + offset) % count];
+            if (next.CurHex == null || next.UnitStatus == UnitStatus.WorkInField || next.UnitStatus == UnitStatus.WorkInTown) continue;
+            SelectPlayerUnit(next);
+            CameraController.instance.MoveCamera(next.transform.position);
+            return;
+        }
     }
 
     public void GenerateTown(Faction faction, Hex curHex)
@@ -472,6 +494,7 @@ public class GameManager : MonoBehaviour
         unit.ShowHideSprite(show);
 
         faction.Units.Add(unit);
+        hex.UnitsInHex.Add(unit);
     }
 
     private void GenerateAllNativeUnits()
@@ -513,6 +536,7 @@ public class GameManager : MonoBehaviour
             CheckUnitBuildingSettlement(faction, unit);
             unit.MovePoint = unit.MovePointMax;
         }
+        foreach (Town town in faction.Towns) town.RecalculateFieldProduction();
     }
 
     public void SelectAiUnit(Unit unit)
@@ -531,22 +555,54 @@ public class GameManager : MonoBehaviour
 
     public void SelectPlayerFirstUnit()
     {
-        if (playerFaction.Units.Count > 0)
+        foreach (Unit unit in playerFaction.Units)
         {
-            Unit firstUnit = playerFaction.Units[0];
-            SelectPlayerUnit(firstUnit);
-            CameraController.instance.MoveCamera(firstUnit.CurPos);
+            if (unit.CurHex == null || unit.UnitStatus == UnitStatus.WorkInField || unit.UnitStatus == UnitStatus.WorkInTown) continue;
+            SelectPlayerUnit(unit);
+            CameraController.instance.MoveCamera(unit.CurPos);
+            return;
         }
     }
 
     public void Endturn()
     {
+        if (!playerTurn || (DialogManager.instance != null && DialogManager.instance.IsOpen)) return;
+        UIManager.instance.CheckActiveUIPanel();
         if (curUnit != null)
             curUnit.ToggleBorder(false, Color.green);
 
         Debug.Log("End Turn");
         playerTurn = false;
         AIManager.instance.StartAITurn();
+    }
+
+    public void AccumulateStockAllTowns()
+    {
+        if (lastAccumulatedTurn == gameTurn) return;
+        foreach (Faction faction in factions)
+            foreach (Town town in faction.Towns)
+            {
+                town.RecalculateFieldProduction();
+                town.AccumulateToWarehouse();
+            }
+        lastAccumulatedTurn = gameTurn;
+    }
+
+    public void StartNewTurn()
+    {
+        if (playerTurn) return;
+        AccumulateStockAllTowns();
+        year++;
+        EuropeManager.instance.UpdateShipInTransitTurn();
+        playerTurn = true;
+        SelectPlayerFirstUnit();
+    }
+
+    public void HideOtherLandUnits(Unit thisUnit)
+    {
+        foreach (Unit other in thisUnit.CurHex.UnitsInHex)
+            if (other != thisUnit && other.UnitType == UnitType.Land && other.Faction == playerFaction)
+                other.gameObject.SetActive(false);
     }
 
     public NavalUnit CheckIfHexHasOurShipToBoard(Hex hex)
@@ -565,6 +621,8 @@ public class GameManager : MonoBehaviour
 
     public void SetupCurrentTown(Town town)//setup town panel
     {
+        if ((DialogManager.instance != null && DialogManager.instance.IsOpen) || !playerTurn || town == null || town.Faction != playerFaction) return;
+        UIManager.instance.CheckActiveUIPanel();
         curTown = town;
         Hex[] aroundHexes = HexCalculator.GetHexAroundToArray(allHexes, curTown.CurHex);
 

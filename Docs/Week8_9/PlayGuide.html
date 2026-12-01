@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crown &amp; Compass — Week 8–9</title>
+<style>
+body{margin:0;background:#f3efe4;color:#252c29;font:18px/1.75 Tahoma,Arial,sans-serif}main{max-width:1120px;margin:auto;padding:45px 32px}h1,h2{color:#234c42;line-height:1.3}h1{font-size:38px}h2{margin-top:46px}code,kbd{font:15px Consolas,monospace;background:#e5ded0;padding:3px 6px;border-radius:4px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{border-bottom:1px solid #cfc4af;text-align:left;padding:10px 12px}th{background:#e3d9c6}img{display:block;width:100%;border:1px solid #b6a88e;border-radius:4px;margin-top:22px}.caption,.small{font-size:15px;color:#655f52}.note{padding:20px 26px;background:#e1eae2;border-left:4px solid #3c6b59}a{color:#245b4c}li{margin:8px 0}@media print{body{background:white}main{padding:0}h2{break-after:avoid}img,table{break-inside:avoid}}
+</style>
+<main>
+<p class="small">GI334 · Colonization Game · 1 ธันวาคม 2026</p>
+<h1>Week 8–9: เริ่มเกม เลือกชาติ คลังสินค้า และท่าเรือ</h1>
+<p>ทำต่อในโปรเจกต์ <code>E:\Github\GI334-Colonization-game</code> ด้วย Unity 6000.3.14f1 ตาม Production Manual V.2 หน้า 237–334 หัวข้อ 35–39 ใช้ Asset ที่ออกแบบไว้แทนภาพตัวอย่างในเอกสาร</p>
+<div class="note"><strong>เริ่มเล่น:</strong> เปิด Scene <code>Assets/Scenes/MainMenu.unity</code> แล้วกด Play → Start New Game → เลือกชาติ → Start Expedition ลำดับ Scene ใน Build Settings ถูกตั้งเป็น MainMenu → SelectNation → Map01 แล้ว</div>
+
+<h2>1. สิ่งที่ทำตามเอกสารแล้ว</h2>
+<table>
+<tr><th>หัวข้อในคู่มือ</th><th>สิ่งที่เพิ่มในโปรเจกต์</th></tr>
+<tr><td>35 · Main Menu</td><td>หน้าแรก Crown &amp; Compass พร้อม New Game, Load Saved Game, Options และ Exit ใช้ฉากเรือและกราฟิกเมนูจาก Assignment 12 ที่ทำไว้</td></tr>
+<tr><td>36 · Select Nation</td><td>เลือก England, France, Spain, Netherland และ Portugal แสดงธงและภาพผู้นำเดิม มีปุ่ม Back และ Start Expedition ส่งค่าฝ่ายผู้เล่นผ่าน Settings.playerNationId</td></tr>
+<tr><td>37 · สะสมผลผลิต</td><td>StockSlot ครบ 16 ชนิด แสดงจำนวนจาก Warehouse จริง สะสมผลผลิตของทุกเมืองและทุกฝ่ายเมื่อเริ่มเทิร์นใหม่ ป้องกันการสะสมซ้ำในเทิร์นเดียว</td></tr>
+<tr><td>38 · เรือในเมืองและบรรทุกสินค้า</td><td>เรือเข้าเมืองของฝ่ายตัวเองได้ แสดงเรือใน HARBOR เลือกเรือและแสดงจำนวน CargoSlot ตามเรือ ลากสินค้าจากคลังลงระวางได้ ช่องละไม่เกิน 100 หน่วย</td></tr>
+<tr><td>39 · แก้เรือแสดงซ้ำ</td><td>ล้างไอคอนเรือเก่าก่อนสร้างใหม่และเมื่อปิดเมือง ซ่อนระวางที่ไม่ใช้งาน รวมถึงกรณีเปลี่ยนไปยังเมืองที่ไม่มีเรือ</td></tr>
+</table>
+
+<h2>2. เริ่มเกมและเลือกชาติ</h2>
+<ol>
+<li>เปิด MainMenu แล้วกด Play เลือก <strong>Start New Game</strong></li>
+<li>คลิกบัตรชาติที่ต้องการ ภาพผู้นำและชื่อชาติด้านขวาจะเปลี่ยนตาม เลือกได้เพียงชาติเดียว</li>
+<li>กด <strong>Start Expedition</strong> เพื่อเข้าแผนที่ ยูนิตและธงของผู้เล่นจะเป็นชาตินั้น</li>
+<li>กด <strong>Back</strong> เพื่อกลับเมนู โดยยังจำชาติที่เลือกไว้ระหว่างการเล่นครั้งนั้น</li>
+</ol>
+<p>Options ปรับ Full screen ได้ และ Exit Game ใช้ออกจากตัวเกม เมื่อกดใน Unity Editor จะหยุด Play Mode ส่วน Load Saved Game แสดงเป็นปุ่มที่ยังใช้ไม่ได้ เพราะคู่มือช่วงนี้ยังไม่ได้ทำระบบบันทึกและโหลดเกม</p>
+<p>ลำดับชาติในข้อมูลคือ 0 England, 1 France, 2 Spain, 3 Netherland, 4 Portugal หากเปิด Map01 ตรง ๆ โดยยังไม่ได้เลือกชาติ ค่าเริ่มต้นคือ England ไม่มีการเพิ่มโบนัสชาติที่ไม่ได้ระบุไว้ในขั้นตอน Week 8</p>
+<img src="Week8_MainMenu_1920x1080.png" alt="Main Menu Crown and Compass พร้อมปุ่มเริ่มเกม ตัวเลือก และออกเกม">
+<p class="caption">Main Menu จากเกมจริง ใช้ฉากเรือ ชื่อเกม เข็มทิศ และกราฟิกปุ่มจากผลงานเดิม</p>
+<img src="Week8_SelectNation_1920x1080.png" alt="หน้าเลือกชาติ 5 ชาติ พร้อมธง ภาพผู้นำ และรายละเอียดคณะสำรวจ">
+<p class="caption">หน้าเลือกชาติใช้ธงและ Viceroy ที่มีอยู่ในโปรเจกต์ ไม่ใช้ภาพตัวอย่างจากเอกสาร</p>
+
+<h2>3. สร้างเมืองและสะสมสินค้า</h2>
+<ol>
+<li>คลิกซ้ายหรือกด <kbd>Tab</kbd> เลือก Caravel แล้วคลิกขวาบนช่องทะเลที่ติดกันเพื่อเดินเรือเข้าฝั่ง หากแต้มเดินหมดให้กด <kbd>Backspace</kbd> และรอฝ่าย AI เล่นเสร็จ</li>
+<li>เมื่อเรืออยู่ติดแผ่นดิน เลือก Hardy Pioneers ด้วย Tab แล้วคลิกขวาบนแผ่นดินข้างเรือเพื่อขึ้นบก Pioneer มี Tools เริ่มต้น 100 หน่วย</li>
+<li>หากพื้นที่สร้างเมืองยังมีป่า กด <kbd>P</kbd> แล้วจบเทิร์นเพื่อตัดป่า ใช้ Tools 20 หน่วย จากนั้นบนพื้นที่โล่งกด <kbd>B</kbd> แล้วจบเทิร์นเพื่อสร้างเมือง ใช้ Tools อีก 20 หน่วย</li>
+<li>คลิกซ้ายที่เมือง หรือเลือกยูนิตในเมืองแล้วกด <kbd>Enter</kbd> เพื่อเปิด Town Panel</li>
+<li>ลากคนงานจาก IDLE UNITS ไปพื้นที่รอบเมือง แล้วเลือกงานตาม Week 7 เมืองกลางแผงผลิต Food อัตโนมัติ</li>
+<li>ดูผลผลิตต่อเทิร์นที่ไอคอนบนพื้นที่และ Food / turn ส่วนจำนวนสินค้าที่มีอยู่จริงดูที่แถว STORED RESOURCES ด้านล่าง</li>
+<li>กดปุ่ม <strong>End turn [Backspace]</strong> หรือกด Backspace ได้แม้อยู่ในเมือง ระบบจะปิดเมือง รอฝ่าย AI และเพิ่มผลผลิตเข้า Warehouse เมื่อเริ่มเทิร์นใหม่</li>
+<li>กลับมาเปิดเมืองอีกครั้ง จำนวนสินค้าในคลังจะอัปเดต การเปิด–ปิดเมืองเองไม่ทำให้สินค้าเพิ่ม</li>
+</ol>
+<p>ตัวอย่าง: กลางเมืองให้ Food 3 และคนงานจับปลาได้ Food 5 รวมเป็น Food 8 ต่อเทิร์น หากคลังเริ่มที่ 0 เมื่อจบครบสามรอบจะมี Food 24 โดยยังไม่มีการหักอาหารเพื่อเลี้ยงประชากรในขั้นตอนนี้</p>
+<p>ขณะฝ่าย AI เล่นอยู่จะเปิดเมืองไม่ได้ และการกดจบเทิร์นซ้ำไม่เริ่มรอบ AI ซ้อนกัน ใช้ WASD หรือปุ่มลูกศรเลื่อนกล้อง และ Z / X ซูมตามระบบเดิม</p>
+
+<h2>4. นำเรือเข้าเมืองและบรรทุกสินค้า</h2>
+<ol>
+<li>เลือกเรือที่อยู่ติดกับเมืองของตัวเอง แล้วคลิกขวาบนตัวเมืองเพื่อเข้าเทียบท่า เรือไม่สามารถเดินเข้าแผ่นดินทั่วไปหรือเมืองฝ่ายอื่นได้</li>
+<li>เปิดเมือง จะเห็นเรือที่ HARBOR คลิกเรือเพื่อเลือก หากมีหลายลำ ให้เลื่อนรายชื่อเรือด้านซ้ายของ HARBOR ไปด้านข้างแล้วคลิกเรือที่ต้องการ</li>
+<li>จำนวนระวางด้านขวาของ HARBOR จะเปลี่ยนตามเรือที่เลือก ช่องว่างแสดง 0/100</li>
+<li>ลากไอคอนสินค้าที่มีจำนวนมากกว่า 0 จาก STORED RESOURCES ไปวางบน CargoSlot ของเรือ</li>
+<li>การลากหนึ่งครั้งนำสินค้าออกจากคลังได้ไม่เกิน 100 หน่วย ช่องว่างรับสินค้าใหม่ได้ ส่วนช่องที่มีสินค้าอยู่รับเพิ่มได้เฉพาะสินค้าชนิดเดียวกันจนเต็ม 100</li>
+<li>หากรับได้บางส่วน สินค้าที่เหลือจะคืนคลัง ถ้าวางผิดที่ วางบนช่องเต็ม หรือวางบนสินค้าคนละชนิด จะคืนส่วนที่ไม่ได้รับทั้งหมด</li>
+<li>กด <kbd>Esc</kbd> ระหว่างลากเพื่อยกเลิกและคืนสินค้า โดยเมืองยังเปิดอยู่ กด Esc อีกครั้งหลังปล่อยปุ่มแล้วเพื่อปิดเมือง</li>
+<li>ปิดเมืองหรือจบเทิร์นระหว่างลากก็คืนสินค้าที่ยังไม่ได้บรรทุก ไม่มีการทิ้งของค้างไว้นอกคลัง</li>
+</ol>
+<table>
+<tr><th>เรือ</th><th>จำนวนระวาง</th><th>ความจุต่อระวาง</th></tr>
+<tr><td>Caravel / Privateer</td><td>2</td><td>100 หน่วย สินค้าชนิดเดียวต่อช่อง</td></tr>
+<tr><td>Merchantman / Frigate</td><td>4</td><td>100 หน่วย สินค้าชนิดเดียวต่อช่อง</td></tr>
+<tr><td>Galleon / Man O War</td><td>6</td><td>100 หน่วย สินค้าชนิดเดียวต่อช่อง</td></tr>
+</table>
+<img src="Week9_Warehouse_and_Harbor_1920x1080.png" alt="คลังสินค้า 16 ช่อง และ Caravel ที่บรรทุก Cotton เต็ม 2 ระวาง">
+<p class="caption">แสดงจำนวนในคลังและสินค้าบนเรือจริง ตัวอย่าง Cotton 100/100 สองช่อง ข้อมูลปริมาณมากบางส่วนในภาพจัดไว้ระหว่างพัฒนาเพื่อดูสถานะระวางเต็ม ไม่ได้บันทึกลง Scene เริ่มเกม</p>
+<img src="Week9_Merchantman_1920x1080.png" alt="Merchantman ที่แสดงระวาง 4 ช่องและสินค้าที่บรรทุกแยกจากเรือลำอื่น">
+<p class="caption">Merchantman แสดงสี่ระวาง สินค้าและปริมาณของเรือแต่ละลำแยกกัน</p>
+
+<h2>5. โครงสร้างไฟล์</h2>
+<table>
+<tr><th>ไฟล์ / โฟลเดอร์ในโปรเจกต์</th><th>หน้าที่</th></tr>
+<tr><td><code>Assets/Scenes/MainMenu.unity</code></td><td>เมนูหลัก เป็น Scene เริ่มต้นใน Build Settings</td></tr>
+<tr><td><code>Assets/Scenes/SelectNation.unity</code></td><td>เลือกชาติ 5 แบบ พร้อมบัตร ToggleGroup ธง และภาพผู้นำ</td></tr>
+<tr><td><code>Assets/Scenes/Map01.unity</code></td><td>Scene เกมเดิม เพิ่ม StockSlot 16 ช่อง แผงเรือ ระวาง 6 ช่อง และปุ่มจบเทิร์นในเมือง</td></tr>
+<tr><td><code>Assets/Scripts/Scenes/</code></td><td>MainMenu.cs และ SelectNation.cs ควบคุมปุ่มและเปลี่ยน Scene</td></tr>
+<tr><td><code>Assets/Scripts/Static/Settings.cs</code></td><td>ค่าชาติที่เลือกตาม ID ในคู่มือ</td></tr>
+<tr><td><code>Assets/Scripts/Product/Cargo.cs</code></td><td>ข้อมูลชนิดสินค้าและจำนวนในระวาง</td></tr>
+<tr><td><code>Assets/Scripts/UI/StockSlot.cs</code></td><td>ผูกสินค้าแต่ละช่องกับ Warehouse ของเมือง</td></tr>
+<tr><td><code>Assets/Scripts/UI/StockDrag.cs</code></td><td>สำรองสินค้าเมื่อเริ่มลาก ย้ายขึ้นเรือ และคืนส่วนที่เหลือหรือถูกยกเลิก</td></tr>
+<tr><td><code>Assets/Scripts/UI/CargoSlot.cs</code></td><td>รับสินค้าที่วาง แสดงไอคอนและจำนวนบนระวาง</td></tr>
+<tr><td><code>Assets/Scripts/UI/ShipInPort.cs</code></td><td>เลือกเรือในเมืองและแสดงสถานะเลือก</td></tr>
+<tr><td><code>Assets/Scripts/UI/NationCard.cs</code></td><td>รับการเลือกบัตรชาติ</td></tr>
+<tr><td><code>Assets/Scripts/UI/UIManager.StockAndPort.cs</code></td><td>ส่วนเพิ่มเติมของ UIManager สำหรับคลังและท่าเรือ</td></tr>
+<tr><td><code>Assets/Prefabs/UI/</code></td><td>NationCard, StockSlot, StockDrag, ShipInPortIcon, CargoSlot และ EventSystem ที่ใช้ชุด Input เดิม</td></tr>
+<tr><td><code>Assets/Textures/UI/Week8/</code></td><td>ภาพ Main Menu และกราฟิกปุ่มที่นำมาจากผลงานเดิม</td></tr>
+<tr><td><code>Assets/Resources/LeaderIcons/</code></td><td>ภาพ Viceroy เดิมทั้ง 5 ชาติ</td></tr>
+</table>
+<p>ปรับ Town.cs ให้สะสมสินค้า, GameManager.cs ให้ใช้ชาติที่เลือกและสะสมผลผลิตทุกเมือง, AIManager.cs ให้เรียก StartNewTurn, NavalUnit.cs ให้เข้าเมืองฝ่ายตัวเองและจัดการระวาง ส่วน Unit.cs เพิ่มการซ่อนยูนิตบกที่ซ้อนช่องกันตามคู่มือ</p>
+<p>ยังคงการคำนวณผลผลิตแยกจากการสร้างภาพ UI ที่ทำไว้ใน Week 7 จึงนับสินค้าเพียงครั้งเดียวต่อเทิร์น และเก็บช่องระวางตามหมายเลขจริงเพื่อให้ใส่ช่องที่สองหรือช่องที่หกได้แม้ช่องก่อนหน้ายังว่าง</p>
+<p>สำรองสถานะก่อนเริ่ม Week 8–9 ไว้ใน <code>Temp/restore/week8-9-20261201/</code> ไฟล์สำรองนี้เป็นของเฉพาะเครื่องและไม่ถูกนำเข้า Git</p>
+
+<h2>6. ขอบเขตและสถานะงาน</h2>
+<p>โค้ด Scene การผูกปุ่ม Prefab และ Asset ตาม Week 8–9 บันทึกแล้ว และคอมไพล์ผ่าน ปัจจุบัน Unity เปิด MainMenu ไว้ให้เริ่มเล่นได้ทันที</p>
+<p>การขนสินค้ากลับลงคลัง การเดินทางไปยุโรป และการซื้อขายจริงเป็นขั้นตอนสัปดาห์ถัดไป จึงยังไม่ได้เพิ่มในงานนี้ ส่วนการแสดงไอคอนสินค้าที่บรรทุกไว้ทำให้อ่านสถานะเรือได้แล้ว แต่ยังไม่ได้เป็น CargoDrag สำหรับลากกลับลงคลัง ระบบ Save/Load และโบนัสผู้เชี่ยวชาญยังไม่อยู่ในขั้นตอน Week 8–9</p>
+<p>มีผลตรวจระหว่างพัฒนา: เมนู 13 ข้อ การเริ่มเกมครบ 5 ชาติ 20 ข้อ และคลัง/ระวางเรือ 59 ข้อ รวมถึงผลตรวจ Esc, Backspace และเรือ 6 ช่องใน <code>Reports/</code> ผลเหล่านี้มาจากรอบก่อนการปรับการคืนสินค้าขณะปิด Canvas ครั้งสุดท้าย <strong>หลังแก้ล่าสุดตรวจคอมไพล์แล้ว โดยเว้นการทดสอบรอบเต็มไว้ภายหลังตามที่ผู้ใช้แจ้ง</strong></p>
+<p class="small">การตรวจระหว่างพัฒนาใช้ Play Mode, เหตุการณ์ UI, การกดปุ่มผ่าน Input System และข้อมูลจำลองสำหรับกรณีสินค้าจำนวนมาก ภาพประกอบเป็นภาพจากเกมจริง ไม่มีเมือง เรือเสริม หรือสินค้าในข้อมูลทดสอบถูกบันทึกลง Scene เริ่มเกม ยังไม่ได้สร้างเกม standalone</p>
+</main>
+</html>

@@ -1,0 +1,302 @@
+{
+  "passed": 59,
+  "results": [
+    {
+      "name": "16 initialized stock slots",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Stock slots start from the actual warehouse",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Each stock slot owns one drag icon",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "One own ship in port",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Caravel exposes exactly two holds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "End turn closes the colony and locks repeated end-turn calls 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AI completes exactly one turn 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Every product accumulates once",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Warehouse display refreshes after reopening",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Duplicate new-turn calls do not duplicate stocks",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Other factions also accumulate their colony production",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening preserves stock 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate port ship icons 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate stock drag icons 0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening preserves stock 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate port ship icons 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate stock drag icons 1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening preserves stock 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate port ship icons 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate stock drag icons 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Reopening preserves stock 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate port ship icons 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No duplicate stock drag icons 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "End turn closes the colony and locks repeated end-turn calls 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AI completes exactly one turn 2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Production continues with correct per-turn totals",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Dragging reserves at most 100",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Loading targets the selected hold, even if an earlier hold is empty",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Loading conserves total goods",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Loaded cargo has a visible product icon and quantity",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Full hold refunds everything",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "A different product cannot overwrite existing cargo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Partial hold accepts only its remaining capacity",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Overflow preserves the product total",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Different product is rejected even when a hold is partly empty",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Dropping outside a hold refunds the reservation",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cancel refunds an active drag",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Closing a colony refunds an active drag",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Zero stock cannot start a drag",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Invalid hold indices preserve cargo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Invalid product IDs are rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Null and nonpositive cargo do not change a hold",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AddCargo reports overflow without silently consuming the caller object",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Cargo cannot be loaded into a departing ship",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "End turn closes the colony and locks repeated end-turn calls 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "AI completes exactly one turn 3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Ending a turn refunds unfinished stock drags",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Multiple own ships appear once each",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Selecting another ship changes the visible hold count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "The fourth hold belongs to the selected ship",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Switching ships retains their separate cargo",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Switching towns refunds the old town's pending drag",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "A town without ships has no stale port UI",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Stock slots bind to the new town",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Returning to the first colony restores its ships and stock",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Ships cannot enter ordinary land",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "Ships cannot enter a foreign colony",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "All stock and cargo UI has positive dimensions",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "No overflowing labels in the active stock and port UI",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "frame": 6452,
+  "time": 49.2061729
+}

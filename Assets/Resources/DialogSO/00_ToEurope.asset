@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 073a35a06919c8c4ab1b9be3e41098c7, type: 3}
+  m_Name: 00_ToEurope
+  m_EditorClassIdentifier: Assembly-CSharp::DialogData
+  advisorSprite: {fileID: 21300000, guid: 15a51a247fc2f394ab5ad744ba60dd5f, type: 3}
+  dialogSprite: {fileID: 21300000, guid: 36710b612821e7c4dad201e9f0f21c0a, type: 3}
+  question: We have reached the high seas, Your Excellency. Shall we sail for Europe?
+  answers:
+  - Yes, steady as she goes.
+  - No, let us remain in these waters.

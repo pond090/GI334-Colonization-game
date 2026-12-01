@@ -1,0 +1,45 @@
+{
+  "passed": 10,
+  "checks": [
+    {
+      "name": "Stock drag is detected while its icon is outside the stock slot",
+      "passed": true
+    },
+    {
+      "name": "Holding Escape cancels only the current drag",
+      "passed": true
+    },
+    {
+      "name": "Escape refunds the exact reserved quantity",
+      "passed": true
+    },
+    {
+      "name": "A cancelled drag cannot later load goods",
+      "passed": true
+    },
+    {
+      "name": "A second separate Escape press closes the colony",
+      "passed": true
+    },
+    {
+      "name": "Holding Escape returns a pending profession's worker without also closing the colony",
+      "passed": true
+    },
+    {
+      "name": "A later Escape closes the colony after profession cancellation",
+      "passed": true
+    },
+    {
+      "name": "Worker can be reassigned after cancellation",
+      "passed": true
+    },
+    {
+      "name": "A colony cannot open during the AI turn",
+      "passed": true
+    },
+    {
+      "name": "A colony can open again on the player's turn",
+      "passed": true
+    }
+  ]
+}

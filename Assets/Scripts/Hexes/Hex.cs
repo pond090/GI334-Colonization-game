@@ -227,6 +227,9 @@ public class Hex : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!gameMgr.PlayerTurn) return;
+        if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
+        if (gameMgr.CurUnit == null) return;
         if (eventData.button == PointerEventData.InputButton.Right)
         {
             //Debug.Log($"Right Click-Hex:{x}, {y}");

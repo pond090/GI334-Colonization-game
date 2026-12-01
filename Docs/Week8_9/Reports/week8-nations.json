@@ -1,0 +1,85 @@
+{
+  "passed": 20,
+  "results": [
+    {
+      "name": "Nation 0 selected from Settings",
+      "pass": true
+    },
+    {
+      "name": "Nation 0 starts with its own ship and two colonists",
+      "pass": true
+    },
+    {
+      "name": "Nation 0 selects the matching flag and first ship",
+      "pass": true
+    },
+    {
+      "name": "Nation 0 has one EventSystem",
+      "pass": true
+    },
+    {
+      "name": "Nation 1 selected from Settings",
+      "pass": true
+    },
+    {
+      "name": "Nation 1 starts with its own ship and two colonists",
+      "pass": true
+    },
+    {
+      "name": "Nation 1 selects the matching flag and first ship",
+      "pass": true
+    },
+    {
+      "name": "Nation 1 has one EventSystem",
+      "pass": true
+    },
+    {
+      "name": "Nation 2 selected from Settings",
+      "pass": true
+    },
+    {
+      "name": "Nation 2 starts with its own ship and two colonists",
+      "pass": true
+    },
+    {
+      "name": "Nation 2 selects the matching flag and first ship",
+      "pass": true
+    },
+    {
+      "name": "Nation 2 has one EventSystem",
+      "pass": true
+    },
+    {
+      "name": "Nation 3 selected from Settings",
+      "pass": true
+    },
+    {
+      "name": "Nation 3 starts with its own ship and two colonists",
+      "pass": true
+    },
+    {
+      "name": "Nation 3 selects the matching flag and first ship",
+      "pass": true
+    },
+    {
+      "name": "Nation 3 has one EventSystem",
+      "pass": true
+    },
+    {
+      "name": "Nation 4 selected from Settings",
+      "pass": true
+    },
+    {
+      "name": "Nation 4 starts with its own ship and two colonists",
+      "pass": true
+    },
+    {
+      "name": "Nation 4 selects the matching flag and first ship",
+      "pass": true
+    },
+    {
+      "name": "Nation 4 has one EventSystem",
+      "pass": true
+    }
+  ]
+}

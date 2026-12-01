@@ -26,6 +26,7 @@ public class AIManager : MonoBehaviour
     {
         int n = Random.Range(0, 6);
 
+        if (unit.CurHex == null) return;
         Hex toGoHex = HexCalculator.FindHexByDir(unit.CurHex, (HexDirection)n, GameManager.instance.AllHexes);
 
         if (toGoHex == null)
@@ -67,8 +68,7 @@ public class AIManager : MonoBehaviour
         //Debug.Log("Release Mouse");
         //Debug.Log("New Turn");
 
-        GameManager.instance.PlayerTurn = true;
-        GameManager.instance.SelectPlayerFirstUnit();
+        GameManager.instance.StartNewTurn();
     }
 
     public void StartAITurn()

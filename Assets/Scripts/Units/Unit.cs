@@ -98,6 +98,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     // Update is called once per frame
     protected virtual void Update()
     {
+        if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
         if (isMoving == true)
         {
             MoveToHex();
@@ -145,6 +146,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData eventData)
     {
+        if (!gameMgr.PlayerTurn) return;
+        if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
         //Debug.Log("Mouse Click");
         if (eventData.button == PointerEventData.InputButton.Left)
         {
@@ -156,6 +159,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         if (eventData.button == PointerEventData.InputButton.Right)
         {
+            if (gameMgr.CurUnit == null) return;
             if (gameMgr.CheckIfHexIsAdjacent(gameMgr.CurUnit.CurHex, curHex))
             {
                 if (faction == gameMgr.PlayerFaction)//same side unit
@@ -168,6 +172,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
     public virtual void PrepareMoveToHex(Hex target) //Begin to move by RC or AI auto movement
     {
+        if (curHex == null || target == null || isMoving || !gameMgr.CheckIfHexIsAdjacent(curHex, target)) return;
+        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown) return;
         //Debug.Log($"MoveCost-{target.MoveCost}");
         //Debug.Log($"UnitMovementP-{movePoint}");
 
@@ -189,14 +195,15 @@ public class Unit : MonoBehaviour, IPointerClickHandler
 
         isMoving = false;
         curHex = targetHex;
-        targetHex = null;
+        this.targetHex = null;
         transform.position = curHex.transform.position; //confirm position to match this hex
 
         //New Hex
-        curHex.UnitsInHex.Add(this);
+        if (!curHex.UnitsInHex.Contains(this)) curHex.UnitsInHex.Add(this);
 
         if (faction == gameMgr.PlayerFaction)
         {
+            gameMgr.HideOtherLandUnits(this);
             gameMgr.ClearDarkFogAroundUnit(this);
             ToggleBorder(true, Color.green);
         }

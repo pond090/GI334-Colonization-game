@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="th">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Week 7 — คู่มือเล่นและระบบผลผลิต</title>
+<style>
+body{font:18px/1.75 Tahoma,Arial,sans-serif;background:#f4efe4;color:#2c2922;margin:0}main{max-width:1100px;margin:auto;padding:48px 32px}h1,h2{color:#244a40;line-height:1.3}h1{font-size:38px}h2{margin-top:45px}p,li{max-width:960px}table{border-collapse:collapse;width:100%;font-size:16px}td,th{padding:10px 13px;border-bottom:1px solid #d4c6af;text-align:left}th{background:#e7dcc8}code,kbd{font:15px Consolas,monospace;background:#e8dfd0;padding:3px 6px;border-radius:4px}img{width:100%;display:block;margin:22px 0 8px;border:1px solid #bba98a;border-radius:5px}.note{background:#e5eee8;padding:20px 26px;border-left:4px solid #426c5b}.caption{font-size:15px;color:#6e6455}.small{font-size:15px}a{color:#205c4c}@media print{body{background:white}main{padding:0}h2{break-after:avoid}img,table{break-inside:avoid}}
+</style>
+<main>
+<p class="small">GI334 · Colonization Game · อัปเดต 1 ธันวาคม 2026</p>
+<h1>Week 7: มอบหมายงานและผลผลิตของเมือง</h1>
+<p class="note">คู่มือนี้เป็นสถานะ Week 7 หากต่อ Week 8–9 แล้ว ให้เริ่มจาก MainMenu และอ่าน <a href="../Week8_9/PlayGuide.html">คู่มือ Week 8–9</a> สำหรับการเลือกชาติ คลังสินค้า และการบรรทุกเรือ</p>
+<p>ทำต่อจากโปรเจกต์ Week 6 ใน <code>E:\Github\GI334-Colonization-game</code> ด้วย Unity 6000.3.14f1 ตามคู่มือ Production Manual V.2 หน้า 193–235 หัวข้อ 32–34 ใช้ภาพ Terrain, Unit, Town Panel และไอคอนสินค้าที่ออกแบบไว้แทนภาพตัวอย่าง</p>
+<div class="note"><strong>สิ่งที่เล่นได้แล้ว:</strong> เปิดเมือง ลากคนงานไปยังพื้นที่รอบเมือง เลือกอาชีพ 8 แบบ เปลี่ยนงาน ย้ายหรือถอนคนงาน ดูผลผลิตแต่ละช่อง และดูอาหารรวมต่อเทิร์น โดยเปิดเมืองซ้ำแล้วผลผลิตไม่เพิ่มซ้ำ</div>
+
+<h2>1. เริ่มเล่นจาก Scene เดิม</h2>
+<ol>
+<li>เปิดโปรเจกต์เดิมใน Unity แล้วเปิด <code>Assets/Scenes/Map01.unity</code> เลือก Game View อัตราส่วน 16:9 หรือ 1920 × 1080 และกด Play</li>
+<li>เกมเริ่มจากเรือ Caravel ของผู้เล่น ฝ่ายผู้เล่นในโค้ดเดิมคือ <strong>Netherland</strong> คลิกซ้ายเลือกเรือ หรือกด <kbd>Tab</kbd> เพื่อวนเลือกยูนิตของตนเอง</li>
+<li>คลิกขวาบนช่องทะเลที่ติดกับเรือเพื่อเดินเรือเข้าหาชายฝั่ง เมื่อแต้มเดินไม่พอ กด <kbd>Backspace</kbd> จบเทิร์นหนึ่งครั้ง แล้วรอฝ่าย AI เล่นเสร็จ</li>
+<li>เมื่อเรืออยู่ติดแผ่นดิน กด <kbd>Tab</kbd> เลือก <strong>Hardy Pioneers</strong> แล้วคลิกขวาบนช่องแผ่นดินที่ติดกับเรือเพื่อขึ้นบก ตัว Pioneer เริ่มต้นพร้อม Tools 100 หน่วย</li>
+<li>เลือกพื้นที่สร้างเมืองที่มีอาหารและพื้นที่รอบเมืองเหมาะกับงานที่ต้องการ หากมีป่า ให้กด <kbd>P</kbd> แล้วจบเทิร์นเพื่อตัดป่าก่อน ใช้ Tools 20 หน่วย ห้ามใช้คำสั่งนี้บนทะเล ภูเขา หรือเนินเขา</li>
+<li>บนพื้นที่โล่ง กด <kbd>B</kbd> แล้วจบเทิร์นเพื่อสร้างเมือง ใช้ Tools 20 หน่วย เมืองสร้างไม่ได้บนทะเล ภูเขา หรือช่องที่ยังมีป่า</li>
+<li>เมื่อเมืองเกิดแล้ว เลือกยูนิตที่อยู่ในเมืองแล้วกด <kbd>Enter</kbd> หรือคลิกซ้ายที่ตัวเมืองเพื่อเปิด Town Panel การคลิกตัวเมืองช่วยให้เปิดได้แม้คนงานทุกคนถูกมอบหมายงานแล้ว</li>
+</ol>
+<p>ใช้ <kbd>W A S D</kbd> หรือปุ่มลูกศรเลื่อนกล้อง และ <kbd>Z</kbd> / <kbd>X</kbd> ปรับระยะซูมตามระบบเดิม แผนที่สุ่มใหม่ทุกครั้งที่เริ่ม Play จึงไม่จำเป็นต้องมีพื้นที่แบบเดียวกับภาพตัวอย่าง</p>
+
+<h2>2. มอบหมายงานให้คนงาน</h2>
+<ol>
+<li>ใน Town Panel ลากตัวละครจาก <strong>IDLE UNITS</strong> ไปวางกลางช่องพื้นที่รอบเมืองที่ยังไม่มีคนงาน เมืองกลางแผงผลิตอาหารอัตโนมัติและไม่รับคนงานเพิ่ม</li>
+<li>หน้าต่าง <strong>ASSIGN A PROFESSION</strong> จะแสดงชื่อคนงานและผลผลิตที่ได้จากพื้นที่นั้น เลือกงานที่ต้องการ ตัวเลข <strong>0</strong> หมายความว่างานนั้นไม่ให้ผลผลิตบนพื้นที่นี้</li>
+<li>เมื่อเลือกแล้วจะเห็นตัวละคร ไอคอนสินค้า และจำนวนผลผลิตบนพื้นที่นั้น Food ใช้รูปปลาในทะเลและรูปข้าวโพดบนบก</li>
+<li>ดู <strong>Food / turn</strong> ใน SPECIAL INFO เป็นอาหารรวมจากกลางเมืองและพื้นที่ที่คนงานเลือกผลิต Food</li>
+<li>คลิกช่องที่มีคนงานเพื่อเลือกงานใหม่ หรือลากคนงานไปพื้นที่ว่างอื่นแล้วเลือกงานใหม่ ผลผลิตของช่องเก่าจะถูกนำออกจากยอดรวม</li>
+<li>ลากคนงานกลับ IDLE UNITS เพื่อเลิกทำงาน หรือใช้ปุ่ม <strong>Return worker to idle units</strong> ในหน้าต่างเลือกงาน ปุ่ม <kbd>Esc</kbd> ขณะเลือกงานจะคืนคนงานให้ว่างเช่นเดียวกัน</li>
+<li>ปิดหน้าต่างด้วย <strong>Exit town [Esc]</strong> หรือกด <kbd>Esc</kbd> ตอนที่ไม่มีหน้าต่างเลือกงาน การมอบหมายงานยังอยู่เมื่อกลับมาเปิดเมือง</li>
+</ol>
+<table>
+<tr><th>อาชีพ / งาน</th><th>สินค้า</th><th>ข้อสังเกต</th></tr>
+<tr><td>Farmer / Fisherman</td><td>Food</td><td>ใช้รูปข้าวโพดหรือปลาตามชนิด Terrain</td></tr>
+<tr><td>Sugar Planter</td><td>Sugar</td><td>ดูตัวเลขผลผลิตของแต่ละพื้นที่ก่อนเลือก</td></tr>
+<tr><td>Tobacco Planter</td><td>Tobacco</td><td>ดูตัวเลขผลผลิตของแต่ละพื้นที่ก่อนเลือก</td></tr>
+<tr><td>Cotton Planter</td><td>Cotton</td><td>ดูตัวเลขผลผลิตของแต่ละพื้นที่ก่อนเลือก</td></tr>
+<tr><td>Fur Trapper</td><td>Furs</td><td>ต้องมีป่า</td></tr>
+<tr><td>Lumberjack</td><td>Lumber</td><td>ต้องมีป่า</td></tr>
+<tr><td>Ore Miner</td><td>Iron Ores</td><td>ดูตัวเลขผลผลิตของแต่ละพื้นที่ก่อนเลือก</td></tr>
+<tr><td>Silver Miner</td><td>Silver</td><td>ดูตัวเลขผลผลิตของแต่ละพื้นที่ก่อนเลือก</td></tr>
+</table>
+
+<h2>3. ภาพจาก Play Mode</h2>
+<img src="Week7_Town_Production_1920x1080.png" alt="Town Panel แสดงคนงาน ผลผลิตรายพื้นที่ และอาหารรวมต่อเทิร์น">
+<p class="caption">ภาพจากเกมจริงขนาด 1920 × 1080 ตัวอย่างเมืองผลิตอาหารเอง 3 หน่วย และจับปลา 5 หน่วย รวม Food 8 หน่วย ภาพคนงานและฉากพื้นที่ใช้ Asset ที่ออกแบบไว้</p>
+<img src="Week7_Profession_Dialog_1920x1080.png" alt="หน้าต่างเลือกอาชีพ 8 แบบพร้อมผลผลิตของแต่ละอาชีพ">
+<p class="caption">ตัวอย่างหน้าต่างเลือกอาชีพบนพื้นที่ป่า ภาพป่าไม่บังตัวละคร ตัวเลขผลผลิต หรือหน้าต่างเลือกงานแล้ว</p>
+
+<h2>4. สูตรผลผลิตใน Week 7</h2>
+<p>เริ่มจาก <code>HexData.resourceYield</code> จำนวน 8 ค่า โดยเรียง Food, Sugar, Tobacco, Cotton, Furs, Lumber, Iron Ores, Silver จากนั้นใช้กฎตามคู่มือหน้า 226:</p>
+<ol>
+<li>Furs และ Lumber เป็น 0 หากพื้นที่ไม่มีป่า</li>
+<li>สินค้ากลุ่มอื่นลดลง 2 หากพื้นที่มีป่า ตามสูตรตัวอย่าง Week 7 ในคู่มือ</li>
+<li>ช่องที่มีเมืองหารผลผลิตด้วย 2 แล้วปัดขึ้น</li>
+<li>ค่าติดลบถูกปรับเป็น 0</li>
+<li>ผลผลิตจริงของงานที่เลือกเท่ากับผลผลิตปกติในสัปดาห์นี้ ยังไม่มีโบนัสผู้เชี่ยวชาญ ×2</li>
+</ol>
+<p>ค่าตั้งต้นใช้ข้อมูล Terrain ที่ออกแบบไว้ โดย Fur/Lumber เป็นค่าที่จะใช้เมื่อมีป่า:</p>
+<table>
+<tr><th>Terrain</th><th>Food</th><th>Sugar</th><th>Tobacco</th><th>Cotton</th><th>Furs</th><th>Lumber</th><th>Ore</th><th>Silver</th></tr>
+<tr><td>Ocean</td><td>5</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+<tr><td>Grassland</td><td>4</td><td>0</td><td>3</td><td>0</td><td>4</td><td>5</td><td>0</td><td>0</td></tr>
+<tr><td>Prairie</td><td>5</td><td>0</td><td>0</td><td>4</td><td>3</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>Savanna</td><td>3</td><td>3</td><td>0</td><td>0</td><td>2</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><td>Plain</td><td>4</td><td>0</td><td>0</td><td>2</td><td>3</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>Tundra</td><td>1</td><td>0</td><td>0</td><td>0</td><td>5</td><td>4</td><td>2</td><td>2</td></tr>
+<tr><td>Desert</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td><td>4</td><td>3</td></tr>
+<tr><td>Swamp</td><td>2</td><td>5</td><td>0</td><td>0</td><td>1</td><td>4</td><td>1</td><td>0</td></tr>
+<tr><td>Arctic</td><td>3</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>2</td><td>1</td></tr>
+<tr><td>Hills</td><td>0</td><td>0</td><td>1</td><td>0</td><td>0</td><td>0</td><td>4</td><td>3</td></tr>
+<tr><td>Mountains</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>4</td><td>4</td></tr>
+</table>
+
+<h2>5. โค้ดและ Asset ที่เพิ่ม</h2>
+<table>
+<tr><th>ไฟล์ / โฟลเดอร์ในโปรเจกต์</th><th>หน้าที่</th></tr>
+<tr><td><code>Assets/Scripts/ProductData.cs</code></td><td>ข้อมูลสินค้า ID, ชื่อ และไอคอน</td></tr>
+<tr><td><code>Assets/Scripts/ProductSO/</code></td><td>ข้อมูลสินค้า 16 ชนิดตามลำดับ ID ในคู่มือ</td></tr>
+<tr><td><code>Assets/Scripts/Towns/FieldProduction.cs</code></td><td>สูตรผลผลิตพื้นที่ ใช้ร่วมกันทั้งเมืองและ UI</td></tr>
+<tr><td><code>Assets/Scripts/Towns/Town.cs</code></td><td>Warehouse 16 ช่อง, ผลผลิตต่อเทิร์น, Cross, Bell และคำนวณยอดใหม่จากคนงาน</td></tr>
+<tr><td><code>Assets/Scripts/UI/UIManager.cs</code></td><td>เปิดเมือง เลือกอาชีพ เปลี่ยนสินค้า แสดงอาหารรวม และจัดระยะไอคอน</td></tr>
+<tr><td><code>Assets/Scripts/UI/TerrainSlot.cs</code></td><td>รับคนงาน ตรวจพื้นที่ คำนวณและแสดงไอคอนผลผลิต</td></tr>
+<tr><td><code>Assets/Scripts/UI/UnitDrag.cs</code>, <code>OutsideSlot.cs</code></td><td>ลาก ย้าย และถอนคนงาน</td></tr>
+<tr><td><code>Assets/Prefabs/UI/YieldIcon.prefab</code></td><td>ไอคอนผลผลิต 64 × 64 ตามคู่มือ</td></tr>
+<tr><td><code>Assets/Textures/Products/</code></td><td>ไอคอนสินค้า 16 ชนิดและรูปปลา รวม 17 PNG</td></tr>
+<tr><td><code>Assets/Textures/UI/Week7/</code></td><td>Town Panel และกรอบ Dialog จากผลงานเดิม</td></tr>
+<tr><td><code>Assets/Scenes/Map01.unity</code></td><td>ผูกข้อมูลสินค้า จัดแผงเลือกอาชีพ 8 ปุ่ม ตัวบังคลิก ปุ่มออก และแสดงอาหารรวม</td></tr>
+</table>
+<p>ปรับ GameManager, Unit, LandUnit, Hex และ CameraController ให้คำสั่งบนแผนที่ไม่แทรกขณะเปิดเมือง คนงานที่ทำงานในพื้นที่ไม่ถูกเลือกไปเดินบนแผนที่ และเปิดเมืองได้จากการคลิกตัวเมืองเมื่อคนงานทุกคนถูกมอบหมายงานแล้ว</p>
+<p>รายการสินค้า ID 0–15: Food, Sugar, Tobacco, Cotton, Furs, Lumber, Iron Ores, Silver, Horses, Rum, Cigars, Clothes, Coats, Trade Goods, Tools, Musket โดย Food มีไอคอนสองแบบ</p>
+<p>เพิ่มแพ็กเกจ <code>com.unity.pipeline 1.0.1</code> สำหรับตรวจและแก้ Scene ผ่าน Unity Editor ไฟล์สำรองก่อนแก้อยู่ใน <code>Temp/restore/week7-20261201/</code> ซึ่งเป็นข้อมูลเฉพาะเครื่องและไม่ถูกเก็บเข้า Git</p>
+
+<h2>6. ผลการตรวจ</h2>
+<p>คอมไพล์ผ่านใน Unity และตรวจใน Play Mode โดยเรียกเหตุการณ์ลากวาง ปุ่ม UI และตรวจการรับคลิกจริงของ UI ผ่าน raycast:</p>
+<ul>
+<li>ชุดตรวจผลผลิต <strong>35 ข้อผ่าน</strong> ดูรายละเอียดใน <a href="verification.json">verification.json</a>: สินค้าและไอคอนครบ ปุ่มอาชีพครบ 8 แบบ สูตรป่า การปัดเศษ ค่าศูนย์ การคืนคนงาน เปิดเมืองซ้ำ และสลับสองเมืองโดยยอดไม่ปนกัน</li>
+<li>ปิด–เปิด Scene ที่บันทึกจากดิสก์ใหม่และตรวจผ่าน <strong>40 จุด</strong> ดู <a href="saved-scene-verification.json">saved-scene-verification.json</a>: การผูกสินค้า ปุ่ม ไอคอน ลำดับภาพ และการเริ่มเกมโดยไม่มีเมืองหรือแผนที่จากข้อมูลทดสอบหลงเหลืออยู่</li>
+<li>ตรวจเพิ่มเติม: ช่องที่มีคนงานแล้วไม่รับคนงานซ้อน ตัดไม้และดักสัตว์ในป่าได้ตามค่า ปิดเมืองแล้วคนงานไม่ถูกเลือกไปเดิน และคลิกเมืองเพื่อเปิดใหม่ได้</li>
+<li>เดินเรือเข้าฝั่ง 5 ช่อง ขึ้นบกด้วย Pioneer สร้างเมืองผ่านสถานะ Building และหัก Tools ถูกต้อง ทดสอบการตัดป่าก่อนสร้างเมืองแยกด้วย</li>
+<li>ตรวจลำดับภาพหลังปรับ: ตัวเลขและคนงานอยู่หน้าภาพป่า Dialog อยู่หน้าคนงาน และตัวบังคลิกของ Dialog รับคลิกก่อนฉากหลัง</li>
+<li>ตรวจภาพหน้าจอ 1920 × 1080 หลายรอบ ไม่มีข้อความล้นในหน้าต่างเลือกอาชีพ หลังแก้ปัญหาระหว่างจัด Scene ไม่พบ Error หรือ Warning ใหม่จากเกมในการตรวจรอบท้าย</li>
+</ul>
+<p class="small">ภาพประกอบบางรอบจัดตำแหน่งยูนิตและเมืองใน Play Mode เพื่อให้ตรวจกรณีต่าง ๆ ได้รวดเร็ว ข้อมูลทดสอบเหล่านี้ไม่ได้บันทึกลง Scene เริ่มเกม การตรวจนี้เป็นการคอมไพล์และเล่นใน Editor ยังไม่ได้สร้างไฟล์เกมแบบ standalone</p>
+
+<h2>7. ขอบเขตของสัปดาห์นี้</h2>
+<p><strong>Food / turn คือกำลังผลิตต่อเทิร์น</strong> ยังไม่เพิ่มสินค้าเข้า Warehouse เมื่อจบเทิร์น สัปดาห์นี้เตรียมข้อมูล Warehouse, Cross และ Bell ไว้ตามคู่มือเท่านั้น แถวสินค้าด้านล่างใช้ไอคอนเดิมเป็นรายการสินค้า ยังไม่มีการเลือกช่องคลัง การแปรรูปในอาคาร หรือระบบซื้อขาย การเลือกงานยังไม่เปลี่ยนภาพและชนิดยูนิตเป็นผู้เชี่ยวชาญ</p>
+<p>Scene ที่บันทึกยังเริ่มจากการออกสำรวจตาม Week 6 โดย Town Panel และหน้าต่างเลือกงานปิดอยู่จนกว่าจะเปิดเมือง สามารถต่อ Week ถัดไปจากข้อมูลสินค้าและผลผลิตชุดนี้ได้</p>
+</main>
+</html>

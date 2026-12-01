@@ -1,0 +1,167 @@
+{
+  "scene": "Assets/Scenes/Map01.unity",
+  "passed": 40,
+  "checks": [
+    {
+      "name": "Scene starts with the colony UI hidden",
+      "passed": true
+    },
+    {
+      "name": "No test towns saved",
+      "passed": true
+    },
+    {
+      "name": "No generated map saved",
+      "passed": true
+    },
+    {
+      "name": "16 products have persistent sprite references",
+      "passed": true
+    },
+    {
+      "name": "Food corn and fish saved",
+      "passed": true
+    },
+    {
+      "name": "11 terrains have eight base yields",
+      "passed": true
+    },
+    {
+      "name": "One center and six field slots",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (1) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (1) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (1) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (2) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (2) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (2) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (3) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (3) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (3) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (4) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (4) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (4) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (5) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (5) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (5) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (6) references",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (6) labels share the foreground layer",
+      "passed": true
+    },
+    {
+      "name": "TerrainSlot (6) workers accept UI input",
+      "passed": true
+    },
+    {
+      "name": "Modal starts hidden",
+      "passed": true
+    },
+    {
+      "name": "Modal renders over all workers",
+      "passed": true
+    },
+    {
+      "name": "Profession 0 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 1 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 2 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 3 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 4 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 5 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 6 callback saved",
+      "passed": true
+    },
+    {
+      "name": "Profession 7 callback saved",
+      "passed": true
+    },
+    {
+      "name": "64x64 yield prefab saved",
+      "passed": true
+    },
+    {
+      "name": "No missing scripts",
+      "passed": true
+    }
+  ],
+  "compiling": false
+}

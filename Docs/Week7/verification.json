@@ -1,0 +1,182 @@
+{
+  "passed": 35,
+  "results": [
+    {
+      "test": "16 product IDs and user icons",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Food has corn and fish variants",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 5",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 6",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Profession button 7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Fish sprite in Ocean",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Reopen town without duplicate yield 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Reopen town without duplicate yield 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Reopen town without duplicate yield 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Reopen town without duplicate yield 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Reopen town without duplicate yield 4",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Moving worker releases old hex",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Cotton production replaces food",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Cotton icon displayed",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Returning worker removes field yield",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Town center rejects worker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Furs require forest",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Cancel returns worker to idle",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Null edge slot clears stale UI",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Manual forest rules",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Town yield halves and rounds up",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "No negative yield",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Short yield arrays are safe",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Food text follows summed production",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Second colony starts from its own yield",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "First colony assignments survive switching",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Closing retains model yield",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Field workers cannot be selected for map movement",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "64x64 yield prefab",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "test": "Drag targets have raycast surfaces",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "frame": 11770,
+  "time": 80.55874
+}

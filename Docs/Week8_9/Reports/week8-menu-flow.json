@@ -1,0 +1,57 @@
+{
+  "passed": 13,
+  "checks": [
+    {
+      "name": "New Game opens SelectNation",
+      "passed": true
+    },
+    {
+      "name": "Nation card 0 updates settings, portrait, and exclusive selection",
+      "passed": true
+    },
+    {
+      "name": "Nation card 1 updates settings, portrait, and exclusive selection",
+      "passed": true
+    },
+    {
+      "name": "Nation card 2 updates settings, portrait, and exclusive selection",
+      "passed": true
+    },
+    {
+      "name": "Nation card 3 updates settings, portrait, and exclusive selection",
+      "passed": true
+    },
+    {
+      "name": "Nation card 4 updates settings, portrait, and exclusive selection",
+      "passed": true
+    },
+    {
+      "name": "Back returns to MainMenu",
+      "passed": true
+    },
+    {
+      "name": "Options opens",
+      "passed": true
+    },
+    {
+      "name": "Options closes",
+      "passed": true
+    },
+    {
+      "name": "Load button is unavailable while save/load is outside these weeks",
+      "passed": true
+    },
+    {
+      "name": "Going back preserves the chosen nation",
+      "passed": true
+    },
+    {
+      "name": "Nation labels fit their panels",
+      "passed": true
+    },
+    {
+      "name": "Start Expedition opens Map01 as the selected nation",
+      "passed": true
+    }
+  ]
+}

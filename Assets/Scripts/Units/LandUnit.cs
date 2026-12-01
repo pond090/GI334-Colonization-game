@@ -60,6 +60,7 @@ public class LandUnit : Unit
     // Update is called once per frame
     protected override void Update()
     {
+        if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
         base.Update();
 
         if (Keyboard.current.bKey.wasPressedThisFrame)
@@ -161,28 +162,27 @@ public class LandUnit : Unit
 
     public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
     {
+        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown) return;
+        if (targetHex == null || isMoving || movePoint < targetHex.MoveCost ||
+            !gameMgr.CheckIfHexIsAdjacent(curHex, targetHex)) return;
         //Debug.Log($"{unitName}:walks");
 
         if (targetHex.HexType != HexType.Ocean)
         {
             base.PrepareMoveToHex(targetHex);
 
-            if (unitStatus == UnitStatus.OnBoard)
+            if (isMoving && unitStatus == UnitStatus.OnBoard)
                 MakeLandFall();
         }
         else if (gameMgr.CheckIfHexHasOurShipToBoard(targetHex))
         {
             base.PrepareMoveToHex(targetHex);
         }
-        else
-        {
-            StayOnHex(curHex);
-        }
     }
 
     public void BoardingShip(NavalUnit ship)
     {
-        ship.Passengers.Add(this);
+        if (!ship.Passengers.Contains(this)) ship.Passengers.Add(this);
         transportShip = ship;
         gameObject.transform.parent = ship.PassengerParent.transform;
         unitStatus = UnitStatus.OnBoard;

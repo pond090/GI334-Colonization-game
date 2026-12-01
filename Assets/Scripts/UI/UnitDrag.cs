@@ -47,12 +47,13 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = Mouse.current.position.value;
+        transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
         transform.SetParent(iconParent);
+        transform.localPosition = Vector3.zero;
         unitImage.raycastTarget = true;
     }
 
@@ -61,8 +62,20 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
         if (terrainSlot != null)
         {
             terrainSlot.Hex.Labor = null;
+            terrainSlot.Hex.YieldID = -1;
             terrainSlot = null;
+            UIManager.instance.RefreshProduction();
         }
+    }
+
+    public void ReturnOutside(Transform outsideParent)
+    {
+        QuitOldTerrainSlot();
+        iconParent = outsideParent;
+        transform.SetParent(outsideParent, false);
+        transform.localPosition = Vector3.zero;
+        landUnit.UnitStatus = UnitStatus.None;
+        landUnit.gameObject.SetActive(true);
     }
 
     public void WorkAtNewTerrainSlot(TerrainSlot terrainSlot)

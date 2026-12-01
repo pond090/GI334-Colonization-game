@@ -18,5 +18,5 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 392b9008ca81a994f8bcc15644405bea, type: 3}
   forestSprites:
   - {fileID: 21300000, guid: fff4992b612d246409a59bd548b611e0, type: 3}
-  resourceYield: 
+  resourceYield: 0300000003000000000000000000000002000000020000000100000000000000
   moveCost: 1
