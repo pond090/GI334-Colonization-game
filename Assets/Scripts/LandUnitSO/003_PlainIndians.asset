@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 003_PlainIndians
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Plain Indians
+  price: 0
   landUnitType: 3
   strength: 2
   movePointMax: 3

@@ -20,6 +20,12 @@ public enum Nation
 
 public class Faction : MonoBehaviour
 {
+    [SerializeField] private Sprite leaderSprite;
+    public Sprite LeaderSprite => leaderSprite;
+    [SerializeField] private bool metByPlayer;
+    public bool MetByPlayer { get => metByPlayer; set => metByPlayer = value; }
+    [SerializeField] private bool atPeaceWithPlayer = true;
+    public bool AtPeaceWithPlayer { get => atPeaceWithPlayer; set => atPeaceWithPlayer = value; }
     [SerializeField] private int money = 1000;
     public int Money { get => money; set => money = Mathf.Max(0, value); }
     [SerializeField]
@@ -81,6 +87,9 @@ public class Faction : MonoBehaviour
     public void FactionInit(FactionData data)
     {
         nation = data.nation;
+        leaderSprite = data.leaderSprite;
+        metByPlayer = false;
+        atPeaceWithPlayer = true;
         isEuropean = data.isEuropean;
         flagIcon = data.flagIcon;
         shieldIcon = data.shieldIcon;

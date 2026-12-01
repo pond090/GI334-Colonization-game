@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 005_Scout
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Scout
+  price: 1000
   landUnitType: 5
   strength: 1
   movePointMax: 3

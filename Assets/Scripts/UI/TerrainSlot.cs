@@ -33,7 +33,7 @@ public class TerrainSlot : MonoBehaviour, IDropHandler, IPointerClickHandler
         if (centerHex || hex == null || hex.HasTown || hex.Labor != null ||
             eventData.pointerDrag == null) return;
         UnitDrag drag = eventData.pointerDrag.GetComponent<UnitDrag>();
-        if (drag == null || drag.LandUnit == null || drag.LandUnit.IsMoving ||
+        if (drag == null || !drag.IsDragging || drag.LandUnit == null || drag.LandUnit.IsMoving ||
             drag.LandUnit.Faction != GameManager.instance.PlayerFaction) return;
         drag.QuitOldTerrainSlot();
         drag.WorkAtNewTerrainSlot(this);

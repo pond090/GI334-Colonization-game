@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 
 public class OutsideSlot : MonoBehaviour, IDropHandler
 {
+    [SerializeField] private Transform unitParent;
     [SerializeField]
     private Town town;
 
@@ -23,7 +24,7 @@ public class OutsideSlot : MonoBehaviour, IDropHandler
         GameObject unitObj = eventData.pointerDrag;
         if (unitObj == null) return;
         UnitDrag unitDrag = unitObj.GetComponent<UnitDrag>();
-        if (unitDrag == null) return;
-        unitDrag.ReturnOutside(transform);
+        if (unitDrag == null || !unitDrag.IsDragging) return;
+        unitDrag.ReturnOutside(unitParent != null ? unitParent : transform);
     }
 }

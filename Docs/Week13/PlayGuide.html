@@ -1,0 +1,62 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 13 | Crown &amp; Compass</title><style>body{margin:0;background:#eee9dd;color:#243b36;font:17px/1.8 Tahoma,sans-serif}main{max-width:1000px;margin:auto;padding:44px 28px}header{background:#173f4b;color:#fff2c9;padding:28px 36px;border-bottom:5px solid #bb9652}h1{margin:0;font-size:34px}h2{margin:34px 0 12px;color:#25483f}h3{margin-bottom:8px}p{margin:10px 0}.card{background:#fffcf6;border:1px solid #d7cdbb;border-radius:10px;padding:20px 26px;margin:16px 0}table{border-collapse:collapse;width:100%;background:#fffcf6}th,td{padding:9px 14px;border:1px solid #d8cebc;text-align:left}th{background:#254c50;color:#fff1ca}code,kbd{background:#e6e2d6;padding:2px 6px;border-radius:4px;font-size:15px}li{padding:4px 0}.status{border-left:5px solid #b88c36;background:#fff6d8;padding:16px 22px}small{color:#6b7268}a{color:#14677b}@media print{body{background:white}main{padding:10px}header{color:#243b36;background:#eee}h2{break-after:avoid}.card,table{break-inside:avoid}}</style>
+<header><h1>Crown &amp; Compass</h1>Week 13 · ซื้อเรือ จ้างผู้เชี่ยวชาญ และจัดคิวขึ้นเรือ</header><main>
+<p>ต่อจาก Week 12 ตาม <b>(V.2) Colonization-Game Production Manual</b> หน้า <b>460–509</b>: หัวข้อ 46 Purchase และหัวข้อ 47 Train พร้อมคำสั่งคนรอที่ท่าเรือ</p>
+<div class="status"><b>สถานะวันที่ 1 ธันวาคม 2026</b><br>โค้ดและ Scene เชื่อมแล้ว คอมไพล์ผ่าน ตรวจการอ้างอิงใน Edit Mode ผ่าน ไม่มี Script หายหรือ error ใหม่ใน Console <b>ยังไม่ได้รัน Play Mode หรือทดสอบเล่นเต็มรอบ</b> ตามคำขอให้ทำงานตามเอกสารก่อน ผลตรวจนี้ยังไม่ยืนยันพฤติกรรมทั้งหมดขณะเล่น</div>
+<h2>เริ่มเล่น</h2><ol><li>เปิดโปรเจกต์ <code>E:\Github\GI334-Colonization-game</code> ใน Unity <b>6000.3.14f1</b></li><li>เปิด <code>Assets/Scenes/MainMenu.unity</code> → Play → Start New Game → เลือกชาติ แล้วปิดคำสั่งเริ่มต้นจาก King ด้วย Okay</li><li>กด <b>E</b> เปิดท่าเรือยุโรป จะมีปุ่ม <b>Purchase</b> และ <b>Train</b> ใช้งานได้ สามารถเปิดซื้อได้โดยยังไม่ต้องนำเรือเดิมมาถึงยุโรป</li></ol>
+<h2>1 · ซื้อเรือ</h2><div class="card"><ol>
+<li>กด <b>Purchase</b> ที่ท่าเรือยุโรป จะเปิดแผ่นไม้พร้อมที่ปรึกษาการค้า รายการเรือ 5 แบบและเงินที่มี</li>
+<li>เลือกเรือที่มีเงินพอ ปุ่มที่เงินไม่พอจะเป็นสีจางและกดไม่ได้</li>
+<li>ระบบหักเงินหนึ่งครั้ง สร้างเรือของฝ่ายเรา และนำไปจอดใน <b>Ships in port</b> หน้าซื้อจะปิดเอง</li>
+<li>เรือที่ซื้อจะถูกเลือกให้ทันที ช่องบรรทุกแสดงตามชนิดเรือ เมื่อคลิกเรือลำอื่น ช่องบรรทุกจะเปลี่ยนตามเรือที่เลือก</li>
+<li>ซื้อสินค้าใส่ช่องเรือ หรือจัดคนขึ้นเรือ แล้วลากเรือไปช่อง <b>Bound for New World</b> เพื่อเดินทางกลับ 3 เทิร์น</li></ol>
+<p>เรือที่ซื้อยังไม่ปรากฏบนแผนที่ระหว่างรอที่ยุโรป เมื่อถึง New World จะเป็นเรือลำเดิมพร้อมสินค้าและผู้โดยสาร</p></div>
+<table><tr><th>เรือ</th><th>ราคา Gold</th><th>ช่องบรรทุก</th></tr><tr><td>Caravel</td><td>1,000</td><td>2</td></tr><tr><td>Merchantman</td><td>2,000</td><td>4</td></tr><tr><td>Galleon</td><td>3,000</td><td>6</td></tr><tr><td>Privateer</td><td>2,000</td><td>2</td></tr><tr><td>Frigate</td><td>5,000</td><td>4</td></tr></table>
+<p>ราคาเรือทั้งห้าตรงกับตัวอย่างหน้า 468 ของเอกสาร เริ่มเกมมีเงิน 1,000 จึงซื้อ Caravel ได้ทันที หากต้องการเรือแพงกว่านี้ให้ค้าขายเพิ่มตามระบบ Week 10–11</p>
+<h2>2 · จ้างผู้เชี่ยวชาญ</h2><div class="card"><ol>
+<li>กด <b>Train</b> เปิดเมนู Royal University รายชื่อเลื่อนขึ้นลงได้ด้วยล้อเมาส์</li>
+<li>เลือกอาชีพที่มีเงินพอ จะหักเงินและเพิ่มคนในช่อง <b>People waiting</b> ที่ท่าเรือยุโรป</li>
+<li>คนที่จ้างจะรออยู่ที่ยุโรป ไม่เกิดบนแผนที่ New World ทันที</li>
+<li><b>คลิกขวาที่ไอคอนคน</b> แล้วเลือก <b>Wait to board the next departing ship</b> จะมีเครื่องหมายรูปเรือกำกับไอคอน</li>
+<li>เมื่อส่งเรือออกจากยุโรป คนที่สั่งรอขึ้นเรือจะขึ้นตามลำดับคิวเท่าที่ช่องว่างเหลือ คนที่ไม่พอที่นั่งจะรออยู่ที่ท่าเรือต่อ</li></ol></div>
+<table><tr><th>ID ในข้อมูลเกม</th><th>อาชีพ</th><th>ราคา Gold</th></tr><tr><td>0</td><td>Free Colonists</td><td>500</td></tr><tr><td>1</td><td>Veteran Soldiers</td><td>1,500</td></tr><tr><td>2</td><td>Hardy Pioneers</td><td>1,000</td></tr><tr><td>5</td><td>Scout</td><td>1,000</td></tr><tr><td>6</td><td>Farmers</td><td>800</td></tr><tr><td>7</td><td>Fishermen</td><td>800</td></tr><tr><td>8</td><td>Lumberjacks</td><td>1,000</td></tr><tr><td>9</td><td>Carpenters</td><td>1,200</td></tr><tr><td>10</td><td>Ore Miners</td><td>1,000</td></tr><tr><td>11</td><td>Blacksmiths</td><td>1,600</td></tr></table>
+<p>Fishermen ราคา 800 ตามตัวอย่างหน้า 500 ส่วนราคาอาชีพอื่นกำหนดให้ตรงกันระหว่างเมนูกับ LandUnitData รายการซื้อใช้ 10 ยูนิตฝ่ายยุโรปที่มีอยู่ในโปรเจกต์ ไม่รวม Plain Indians และ Tropical Indians</p>
+<h2>3 · เมนูคำสั่งคนที่ท่าเรือ</h2><p>คลิกขวาที่คนใน People waiting ของยุโรป หรือคนว่างในแถวยูนิตของเมืองเรา จะเปิดเมนูคำสั่งเดียวกัน</p>
+<table><tr><th>คำสั่ง</th><th>ผล</th></tr>
+<tr><td>Remain here / cancel boarding order</td><td>ยกเลิกการรอขึ้นเรือ คนจะอยู่ที่เดิม และเครื่องหมายรูปเรือหายไป</td></tr>
+<tr><td>Wait to board the next departing ship</td><td>ตั้งสถานะ ToBoard ให้ขึ้นเรือลำถัดไปที่ออกจากท่านั้นและมีช่องว่าง</td></tr>
+<tr><td>Move to the front of the boarding queue</td><td>ย้ายคนนี้ไปหน้าคิว โดยไม่เปลี่ยนคำสั่งเดิม ถ้าต้องการขึ้นเรือต้องสั่ง Wait to board ไว้ด้วย</td></tr></table>
+<p>ถ้ามีเรือหลายลำ คนจะขึ้นเรือลำที่ออกก่อนตามพื้นที่ว่าง เมนูนี้ไม่ได้ระบุเรือลำใดลำหนึ่ง กด X หรือ Esc เพื่อปิดโดยไม่เปลี่ยนคำสั่ง</p>
+<h2>4 · คนและสินค้าใช้พื้นที่เรือร่วมกัน</h2><div class="card"><p><b>หนึ่งช่องเรือรับคน 1 คน หรือสินค้าชนิดเดียวไม่เกิน 100 หน่วย</b> ไม่สามารถใส่สินค้าซ้อนในช่องที่มีคนอยู่ และจะไม่รับคนเกินจำนวนช่องของเรือ</p>
+<p>ตัวอย่าง Caravel มี 2 ช่อง จึงขนคน 2 คน หรือคน 1 คนกับสินค้า 100 หน่วย หรือสินค้า 2 ช่องได้ เรือเริ่มเกมมี Soldier และ Pioneer อยู่แล้ว จึงใช้พื้นที่ทั้ง 2 ช่องจนคนขึ้นบกหรือเข้าท่าเมือง</p>
+<ul><li>เมื่อเปิดหน้าเมืองที่เรือจอดอยู่ ผู้โดยสารจะลงจากเรือไปอยู่แถวยูนิตว่างในเมือง ทำให้ช่องเรือว่างสำหรับสินค้า</li>
+<li>คนที่เดินทางจากยุโรปมาถึง New World ยังอยู่บนเรือ จนสั่งขึ้นบก หรือเปิดเมืองที่เรือเข้าจอด</li>
+<li>ที่เมือง คลิกขวาคนว่างเพื่อสั่ง ToBoard จากนั้นปิดหน้าเมือง เลือกเรือ และเดินเรือออกจาก Hex เมือง คนจะขึ้นตามคิวและช่องที่ว่าง</li>
+<li>เมื่อเรือไปถึงยุโรป ผู้โดยสารจะลงไปรอที่ People waiting หากต้องการเดินทางอีกครั้งให้สั่ง ToBoard ใหม่</li>
+<li>ถ้ามีคนมาก ให้เลื่อนดูรายชื่อที่ท่าเรือยุโรป หรือเลื่อนแถวยูนิตของเมือง</li></ul></div>
+<h2>ปุ่มและการยกเลิก</h2><table><tr><th>ปุ่ม</th><th>หน้าที่</th></tr>
+<tr><td>E</td><td>เปิด–ปิดท่าเรือยุโรป</td></tr>
+<tr><td>Purchase / Train</td><td>เปิดเมนูซื้อเรือ / จ้างผู้เชี่ยวชาญ</td></tr>
+<tr><td>คลิกขวาที่คน</td><td>เปิดเมนูคำสั่ง เมื่อเป็นคนว่างหรือรอขึ้นเรือในเมืองหรือยุโรป</td></tr>
+<tr><td>Esc</td><td>ปิดเมนูคำสั่งหรือหน้าซื้อที่เปิดอยู่ก่อน หากไม่มีเมนูย่อยจึงปิดหน้ายุโรปหรือเมือง</td></tr>
+<tr><td>X</td><td>ปิดหน้าซื้อหรือเมนูคำสั่งโดยไม่ซื้อเพิ่ม</td></tr>
+<tr><td>Backspace / End turn</td><td>จบเทิร์นและปิดหน้าจัดการ การรอขึ้นเรือที่ยืนยันไว้ยังคงอยู่</td></tr></table>
+<p>คนสถานะ ToBoard ต้องยกเลิกคำสั่งรอขึ้นเรือก่อน จึงลากไปทำงานใน Terrain ของเมืองหรือเดินเองได้ ส่วนการลากคนไปทำงานในเมืองยังใช้ระบบเดิมของ Week 7–9</p>
+<p>ปุ่ม Recruit ยังคงปิดใช้งาน งาน Week 13 ตามเอกสารรอบนี้ครอบคลุม Purchase และ Train</p>
+<h2>Asset และจุดเชื่อม</h2><ul><li>ใช้พื้นหลังท่าเรือยุโรปและแผ่นไม้จาก <code>Assets/Textures/UI/Week10/</code></li><li>ใช้ที่ปรึกษาการค้า <code>Assets/Textures/UI/Week12/trade_bust.png</code> ซึ่งมาจาก Assignment 11 เดิม</li><li>ใช้ภาพเรือและอาชีพที่ผูกอยู่กับ NavalUnitData / LandUnitData เดิม ไม่เพิ่มภาพตัวอย่างจากเอกสาร</li><li>เครื่องหมายรอขึ้นเรือใช้ภาพ Caravel เดิมของเกม</li></ul>
+<table><tr><th>ระบบ</th><th>ตำแหน่ง</th></tr>
+<tr><td>หน้าซื้อและจ้าง</td><td><code>Assets/Scenes/Map01.unity</code> → Canvas → EuropePanel → PurchasePanel / TrainPanel / UnitPanel</td></tr>
+<tr><td>เมนูคำสั่ง</td><td>Canvas → OrderPanel</td></tr>
+<tr><td>ธุรกรรมและสร้างยูนิตที่ยุโรป</td><td><code>Assets/Scripts/GameManager.EuropePurchases.cs</code></td></tr>
+<tr><td>เมนูและคิวคน</td><td><code>Assets/Scripts/UI/UIManager.EuropePurchases.cs</code><br><code>Assets/Scripts/UI/EuropePurchaseOption.cs</code></td></tr>
+<tr><td>พื้นที่เรือและผู้โดยสาร</td><td><code>Assets/Scripts/Units/NavalUnit.Passengers.cs</code><br><code>NavalUnit.cs</code> / <code>LandUnit.cs</code></td></tr>
+<tr><td>การเดินทางและการขึ้นลงที่ยุโรป</td><td><code>Assets/Scripts/EuropeManager.cs</code><br><code>Assets/Scripts/GameManager.Europe.cs</code></td></tr>
+<tr><td>คลิกขวาและสถานะไอคอน</td><td><code>Assets/Scripts/UI/UnitDrag.cs</code><br><code>Assets/Prefabs/UI/UnitDrag.prefab</code></td></tr>
+<tr><td>ราคาในข้อมูล</td><td><code>Assets/Scripts/NavalUnitSO/</code><br><code>Assets/Scripts/LandUnitSO/</code></td></tr></table>
+<h2>ผลตรวจและสิ่งที่รอทดสอบ</h2><ul>
+<li>Unity คอมไพล์ผ่าน ไม่มี error ใหม่ใน Console</li>
+<li>ตรวจใน Edit Mode: เรือ 5 ตัวเลือก ผู้เชี่ยวชาญ 10 ตัวเลือก คำสั่ง 3 แบบ ราคาที่แสดงตรงกับข้อมูลและปุ่มผูก ID ถูกต้อง ไม่มี Script หาย</li>
+<li>การอ้างอิงตลาด 16 ชนิด ช่องเรือ 6 ช่องต่อหน้า และ Dialog 10 ช่องจากงานก่อนยังครบ</li>
+<li>ยังเว้นการทดสอบเล่นตามคำขอ: การซื้อเมื่อเงินพอดี/ไม่พอ การเลือกเรือหลายลำ คิวขึ้นเรือเมื่อบรรทุกเต็ม การเดินทางพร้อมคนและสินค้า การลงที่เมืองและยุโรป และการลากคนไปทำงานหลังลงเรือ ต้องตรวจใน Play Mode ภายหลัง</li></ul>
+<p>รายงาน: <a href="Reports/scene-review.json">การเชื่อม Scene</a> · <a href="Reports/compile-status.json">ผลคอมไพล์</a></p>
+<p>คู่มือเดิม: <a href="../Week10_11/PlayGuide.html">Week 10–11 ขนส่งและซื้อขาย</a> · <a href="../Week12/PlayGuide.html">Week 12 รบทางเรือและไดอะล็อก</a></p>
+<small>อ้างอิง ScrollRect, VerticalLayoutGroup และ EventSystem จากเอกสาร uGUI ที่ติดตั้งในโปรเจกต์ ไม่มีการเพิ่มแพ็กเกจใหม่ใน Week 13</small></main></html>

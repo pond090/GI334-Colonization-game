@@ -11,7 +11,7 @@ public enum NavalUnitType
     ManOWar
 }
 
-public class NavalUnit : Unit
+public partial class NavalUnit : Unit
 {
     [SerializeField]
     private NavalUnitType navalUnitType;
@@ -48,6 +48,7 @@ public class NavalUnit : Unit
             newCargo.ProductID >= FieldProduction.ProductCount || newCargo.Quantity <= 0)
             return Mathf.Max(0, newCargo.Quantity);
         EnsureCargoHolds();
+        if (GetPassengerInHold(holdId) != null) return newCargo.Quantity;
         Cargo current = cargoList[holdId];
         if (current != null && current.Quantity > 0 && current.ProductID != newCargo.ProductID)
             return newCargo.Quantity;
@@ -87,10 +88,17 @@ public class NavalUnit : Unit
 
     public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
     {
-        if (targetHex == null) return;
+        if (targetHex == null || curHex == null || isMoving) return;
         if (targetHex.HexType != HexType.Ocean &&
             (!targetHex.HasTown || targetHex.Town.Faction != faction)) return;
+        foreach (Unit other in targetHex.UnitsInHex)
+            if (other is NavalUnit && other.Faction != faction)
+            {
+                if (faction == gameMgr.PlayerFaction) AttackUnit(targetHex, other);
+                return;
+            }
         base.PrepareMoveToHex(targetHex);
+        if (isMoving && curHex.HasTown) gameMgr.CheckIfPassengerReadyToBoardShip(this, curHex, faction);
     }
 
     protected override void StayOnHex(Hex hex)
@@ -109,5 +117,6 @@ public class NavalUnit : Unit
         }
         if (faction == gameMgr.PlayerFaction && hex.X == GameManager.WIDTH - 1)
             EuropeManager.instance.QuestionGoToEurope(this);
+        gameMgr.CheckUnmetFaction(this);
     }
 }

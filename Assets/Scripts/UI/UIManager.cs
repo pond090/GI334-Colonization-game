@@ -40,7 +40,10 @@ public partial class UIManager : MonoBehaviour
         bool firstPress = pressed && !escapeHeld;
         escapeHeld = pressed;
         if (!firstPress) return;
-        if (DialogManager.instance != null && DialogManager.instance.IsOpen) { DialogManager.instance.NoGoToEurope(); return; }
+        if (DialogManager.instance != null && DialogManager.instance.IsOpen) { DialogManager.instance.HandleEscape(); return; }
+        if (IsOrderOpen) { ToggleOrderPanel(false); return; }
+        if (IsPurchaseOpen) { TogglePurchasePanel(false); return; }
+        if (IsTrainOpen) { ToggleTrainPanel(false); return; }
         if (HasProductDrag) { CancelAllProductDrags(); return; }
         if (IsEuropeOpen) { ToggleEuropePanel(false); return; }
         if (!IsTownOpen) return;
@@ -74,7 +77,7 @@ public partial class UIManager : MonoBehaviour
     {
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType != UnitType.Land || unit.UnitStatus != UnitStatus.None ||
+            if (unit.UnitType != UnitType.Land || (unit.UnitStatus != UnitStatus.None && unit.UnitStatus != UnitStatus.ToBoard) ||
                 unit.Faction != GameManager.instance.PlayerFaction) continue;
             GameObject obj = Instantiate(unitDragPrefab, outsideTownParent.transform);
             allUnitDrags.Add(obj);
@@ -100,6 +103,7 @@ public partial class UIManager : MonoBehaviour
     {
         if (!show && IsTownOpen)
         {
+            ToggleOrderPanel(false);
             CancelAllProductDrags();
             DestroyAllShipIcons();
             DisableAllCargoSlots();
@@ -131,6 +135,7 @@ public partial class UIManager : MonoBehaviour
     {
         DestroyOldUnitDrag();
         SetupHexSlots(curHex, aroundHexes);
+        CheckShipArriveWithPassenger(curHex);
         SetupUnitDragOutsideTown(curHex);
         SetupUnitDragWorkingInTerrain();
         SetupStockSlots(curHex);

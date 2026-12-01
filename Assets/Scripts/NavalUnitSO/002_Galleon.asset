@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 002_Galleon
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Galleon
+  price: 3000
   navalUnitType: 2
   strength: 10
   movePointMax: 6

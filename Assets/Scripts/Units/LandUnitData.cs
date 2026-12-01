@@ -4,6 +4,7 @@ using UnityEngine;
 public class LandUnitData : ScriptableObject
 {
     public string unitName;
+    [Min(0)] public int price;
     public LandUnitType landUnitType;
     public int strength;
     public int movePointMax;

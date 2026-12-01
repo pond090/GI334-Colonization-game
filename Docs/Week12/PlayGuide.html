@@ -1,0 +1,54 @@
+<!doctype html><html lang="th"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Week 12 | Crown &amp; Compass</title><style>body{margin:0;background:#eee9dd;color:#243b36;font:17px/1.8 Tahoma,sans-serif}main{max-width:1000px;margin:auto;padding:44px 28px}header{background:#173f4b;color:#fff2c9;padding:28px 36px;border-bottom:5px solid #bb9652}h1{margin:0;font-size:34px}h2{margin:34px 0 12px;color:#25483f}h3{margin-bottom:8px}p{margin:10px 0}.card{background:#fffcf6;border:1px solid #d7cdbb;border-radius:10px;padding:20px 26px;margin:16px 0}table{border-collapse:collapse;width:100%;background:#fffcf6}th,td{padding:9px 14px;border:1px solid #d8cebc;text-align:left}th{background:#254c50;color:#fff1ca}code,kbd{background:#e6e2d6;padding:2px 6px;border-radius:4px;font-size:15px}li{padding:4px 0}.status{border-left:5px solid #b88c36;background:#fff6d8;padding:16px 22px}small{color:#6b7268}a{color:#14677b}@media print{body{background:white}main{padding:10px}header{color:#243b36;background:#eee}h2{break-after:avoid}.card,table{break-inside:avoid}}</style>
+<header><h1>Crown &amp; Compass</h1>Week 12 · การรบทางเรือและระบบไดอะล็อก</header><main>
+<p>ต่อจาก Week 10–11 ตาม <b>(V.2) Colonization-Game Production Manual</b> หน้า <b>410–459</b>: หัวข้อ 44 ระบบยูนิตต่อสู้ทางเรือ และหัวข้อ 45 ระบบ Dialog ต่าง ๆ</p>
+<div class="status"><b>สถานะวันที่ 1 ธันวาคม 2026</b><br>เขียนระบบและเชื่อม Scene แล้ว คอมไพล์ผ่าน ตรวจการอ้างอิงใน Edit Mode ผ่าน ไม่มี Script หายหรือ error ใหม่ใน Console <b>ยังไม่ได้รัน Play Mode หรือทดสอบเล่นเต็มรอบ</b> ตามคำขอให้ทำงานตามเอกสารให้ครบก่อน ผลตรวจนี้ยังไม่ใช่การยืนยันพฤติกรรมทั้งหมดขณะเล่น</div>
+<h2>เริ่มเล่น</h2><ol><li>เปิดโปรเจกต์ <code>E:\Github\GI334-Colonization-game</code> ด้วย Unity <b>6000.3.14f1</b></li>
+<li>เปิด <code>Assets/Scenes/MainMenu.unity</code> → Play → Start New Game → เลือกชาติ</li>
+<li>เมื่อเข้าแผนที่ จะมี <b>King Dialog</b> สั่งให้ตั้งอาณานิคมและส่ง Sugar, Tobacco, Cotton ไปขายยุโรป กด Okay เพื่อเริ่มเล่น คำสั่งนี้เป็นข้อความเริ่มต้นตามเอกสาร</li></ol>
+<h2>1 · รบทางเรือ</h2><div class="card"><ol>
+<li>คลิกซ้ายเลือกเรือของเรา แล้วเดินเข้าใกล้เรือของชาติอื่นให้ Hex ติดกัน</li>
+<li>ถ้าพบชาตินั้นเป็นครั้งแรก จะมี Foreign Dialog ให้ตอบเรื่องสนธิสัญญาก่อน</li>
+<li><b>คลิกขวาที่เรือฝ่ายอื่น</b> เพื่อโจมตี เรือทั้งสองต้องหยุดอยู่บนแผนที่ และเรือโจมตีต้องมีแต้มเคลื่อนที่ไม่น้อยกว่า MoveCost ของ Hex เป้าหมาย</li>
+<li>การโจมตีใช้แต้มเคลื่อนที่ตาม MoveCost ของเป้าหมาย และทำให้ความสัมพันธ์กับชาตินั้นเป็นสงคราม แม้เคยตอบรับสันติภาพ</li>
+<li>หลังประมาณ 0.5 วินาที จะเห็น Combat Panel แสดงธงชาติ รูปเรือ ชื่อ และค่า Strength ของผู้โจมตีกับผู้ป้องกัน ระหว่างนี้คำสั่งโลกและปุ่มจบเทิร์นจะถูกพักไว้</li>
+<li>ประมาณ 4 วินาทีหลังเริ่มรบ หน้าต่างเปรียบเทียบจะปิด และแสดง Naval Combat Report กด Okay เพื่อเล่นต่อ</li></ol>
+<table><tr><th>ค่า Strength</th><th>ผลตามเอกสาร</th></tr><tr><td>ผู้โจมตีมากกว่า</td><td>ผู้โจมตีชนะ</td></tr><tr><td>ผู้ป้องกันมากกว่า</td><td>ผู้ป้องกันชนะ</td></tr><tr><td>เท่ากัน</td><td>สุ่มผู้ชนะระหว่างสองฝ่าย โอกาสเท่ากัน</td></tr></table>
+<p><b>เรือที่แพ้จะถูกนำออกจากเกม พร้อมสินค้าและผู้โดยสารบนเรือ</b> รายชื่อยูนิตของฝ่ายและรายชื่อยูนิตใน Hex จะถูกล้างให้สอดคล้องกัน ผู้ชนะยังอยู่ที่ตำแหน่งเดิม ไม่มีการยึดสินค้าของผู้แพ้</p>
+<p>คลิกขวา Hex ทะเลที่มีเรือศัตรูจะเข้าสู่ขั้นตอนโจมตีเช่นกัน การรบรอบนี้ใช้กฎเปรียบเทียบ Strength ตามเอกสาร Week 12</p></div>
+<h2>2 · พบชาติและเผ่า Native ครั้งแรก</h2><div class="card"><p>ตรวจพบฝ่ายอื่นเมื่อยูนิตทางบกหรือเรือของเราเดินถึง Hex ที่ติดกับยูนิตหรือเมืองของฝ่ายนั้น และเมื่อยูนิตฝ่ายอื่นเดินมาติดกับยูนิตหรือเมืองของเรา</p>
+<ul><li>Foreign Dialog แสดงภาพผู้นำและชื่อชาติหรือเผ่า Native ที่พบ</li><li><b>Yes:</b> บันทึกว่าเคยพบแล้ว และตกลงสันติภาพ</li><li><b>No:</b> บันทึกว่าเคยพบแล้ว และประกาศสงคราม จากนั้นแสดงคำตอบฝ่ายตรงข้าม ให้กด Okay</li><li>แต่ละฝ่ายจะไม่แนะนำตัวซ้ำหลังตัดสินใจแล้ว หากพบหลายฝ่ายพร้อมกัน จะแสดงทีละเรื่อง</li><li>ต้องกด Yes หรือ No เอง การกด Esc ไม่เลือกสนธิสัญญาแทนผู้เล่น</li></ul>
+<p>หากการพบครั้งแรกเกิดระหว่างเทิร์น AI การเดินของ AI จะรอจนตอบไดอะล็อกเสร็จ แล้วจึงเดินต่อ</p></div>
+<h2>3 · แจ้งเตือนการสร้างเมืองและถางป่า</h2>
+<p>เลือก <b>Hardy Pioneer</b> ของเรา ปุ่ม <b>B</b> สั่งสร้างเมือง และ <b>P</b> สั่งถางป่า ใช้ได้เมื่อยูนิตหยุดอยู่บนบกและยังไม่ได้รับมอบหมายงานอื่น</p>
+<table><tr><th>สถานการณ์</th><th>ผลที่แสดง</th></tr>
+<tr><td>B บนป่า ทะเล หรือภูเขา</td><td>Colony Advisor แจ้งให้เลือกที่โล่งหรือเนิน ถ้าเป็นป่าให้กด P เพื่อถางก่อน</td></tr>
+<tr><td>B หรือ P เมื่อมี Tools น้อยกว่า 20</td><td>แจ้งจำนวน Tools ที่ยูนิตมีและจำนวนขั้นต่ำ 20</td></tr>
+<tr><td>B ติดกับเมืองหรือหมู่บ้านเดิม</td><td>แจ้งให้เลือกตำแหน่งห่างจากเมืองอื่น</td></tr>
+<tr><td>P บน Hex ที่ถางไม่ได้</td><td>แจ้งให้เลือกพื้นที่ป่าที่เหมาะสม ไม่ใช่ทะเล เนิน หรือภูเขา</td></tr>
+<tr><td>เงื่อนไขครบ</td><td>หัก Tools 20 และตั้งงาน Building หรือ Clearing ให้เสร็จตามการเปลี่ยนเทิร์นของระบบเดิม</td></tr></table>
+<p>งานสร้างเมืองและถางป่าใน Week 12 จำกัดที่ Hardy Pioneer ตามตัวอย่างหน้า 443–444 ของเอกสาร กรณีทำไม่ได้จะไม่หัก Tools</p>
+<h2>4 · ช่วง AI เดินและปุ่มควบคุม</h2><p>เมื่อกด Backspace หรือ End turn ปีจะเพิ่มหนึ่งปี และมีแผ่นไม้แสดง “Year … / AI is moving…” จนฝ่ายอื่นเดินเสร็จ หากมีคำถามพบฝ่ายใหม่จะต้องตอบก่อน เมื่อเริ่มเทิร์นผู้เล่น ป้ายนี้จะหายไป การนับเที่ยวเรือยุโรปยังดำเนินต่อจาก Week 10–11</p>
+<table><tr><th>ปุ่ม</th><th>หน้าที่</th></tr><tr><td>คลิกซ้าย</td><td>เลือกยูนิตหรือเรือของเรา</td></tr><tr><td>คลิกขวาเรือฝ่ายอื่นที่อยู่ติดกัน</td><td>โจมตีทางเรือเมื่อเงื่อนไขครบ</td></tr><tr><td>B / P</td><td>Hardy Pioneer สร้างเมือง / ถางป่า</td></tr><tr><td>Okay</td><td>ปิดรายงานผลรบ คำสั่ง King หรือการแจ้งเตือน Colony</td></tr><tr><td>Esc</td><td>ปิดข้อความแจ้งเตือน หรือเลือก No ในคำถามไปยุโรป แต่ไม่ข้ามการตัดสินใจสนธิสัญญาหรือการรบที่ยังไม่จบ</td></tr><tr><td>E</td><td>ท่าเรือยุโรป ใช้ได้เมื่อไม่มีไดอะล็อกที่ต้องตอบ</td></tr><tr><td>Backspace</td><td>จบเทิร์น ใช้ได้เมื่อไม่มีไดอะล็อกที่ต้องตอบหรือการรบค้างอยู่</td></tr></table>
+<h2>ไดอะล็อกและ Asset ที่ใช้</h2><table><tr><th>ลำดับ</th><th>Dialog</th><th>ภาพและบทบาท</th></tr>
+<tr><td>0</td><td>NavalDialog</td><td>naval_bust เดิม · ไปยุโรปและรายงานผลรบ</td></tr>
+<tr><td>1</td><td>AiMoveDialog</td><td>แผ่นไม้เดิม · ป้ายแสดงปีและ AI เดิน</td></tr>
+<tr><td>2</td><td>ArmyDialog</td><td>army_bust · เตรียมหน้าที่ปรึกษาการทหารตามเอกสาร</td></tr>
+<tr><td>3</td><td>ForeignDialog</td><td>ภาพ Viceroy ทั้ง 5 ชาติ · Native ใช้ต้นแบบ Plain/Tropical Indians เดิมตามประเภทฝ่าย</td></tr>
+<tr><td>4</td><td>ScoutDialog</td><td>scout_bust · เตรียมหน้าฝ่ายสำรวจ</td></tr>
+<tr><td>5</td><td>KingDialog</td><td>king · คำสั่งเริ่มเกม</td></tr>
+<tr><td>6</td><td>ColonyDialog</td><td>colony_bust หญิง · แจ้งเงื่อนไขสร้างเมืองและถางป่า</td></tr>
+<tr><td>7</td><td>TradeDialog</td><td>trade_bust · เตรียมหน้าฝ่ายการค้า</td></tr>
+<tr><td>8</td><td>ReligiousDialog</td><td>religious_bust · เตรียมหน้าศาสนา</td></tr>
+<tr><td>9</td><td>CombatPanel</td><td>แผ่นไม้เดิม ธงชาติและภาพเรือจริง · เปรียบเทียบผู้โจมตีกับผู้ป้องกัน ฝั่งละ 3 แถวตามแบบ โดยการรบเรือเดี่ยวใช้แถวแรก</td></tr></table>
+<p>ภาพที่ปรึกษามาจากชุด <b>Assignment 11</b> เดิม นำเข้าไว้ที่ <code>Assets/Textures/UI/Week12/</code> ส่วนรูปทหารเรือและแผ่นไม้ใช้ <code>Assets/Textures/UI/Week10/</code> เดิม ไม่ใช้ภาพตัวอย่างที่ให้ดาวน์โหลดในเอกสาร</p>
+<h2>จุดเชื่อมและไฟล์สำคัญ</h2><table><tr><th>ระบบ</th><th>ตำแหน่ง</th></tr>
+<tr><td>หน้าจอ</td><td><code>Assets/Scenes/Map01.unity</code> → Canvas → Dialogs</td></tr>
+<tr><td>กฎการรบ / ลบยูนิตที่แพ้</td><td><code>Assets/Scripts/GameManager.Combat.cs</code></td></tr>
+<tr><td>พบฝ่ายใหม่และคำสั่งเริ่มเกม</td><td><code>Assets/Scripts/GameManager.Diplomacy.cs</code></td></tr>
+<tr><td>การแสดง Dialog / คิว / คำตอบ</td><td><code>Assets/Scripts/UI/Dialog.cs</code><br><code>Assets/Scripts/UI/DialogManager.cs</code></td></tr>
+<tr><td>ข้อมูลผู้นำและความสัมพันธ์</td><td><code>Assets/Scripts/Factions/Faction.cs</code><br><code>FactionData.cs</code> และข้อมูลทั้ง 13 ฝ่ายใน <code>Assets/Scripts/FactionSO/</code></td></tr>
+<tr><td>การเริ่มโจมตี / งาน Pioneer / การพบกันเมื่อเดิน</td><td><code>Assets/Scripts/Units/Unit.cs</code><br><code>LandUnit.cs</code> / <code>NavalUnit.cs</code></td></tr>
+<tr><td>การเปลี่ยนเทิร์นและพัก AI รอคำตอบ</td><td><code>Assets/Scripts/GameManager.cs</code><br><code>Assets/Scripts/AIManager.cs</code></td></tr></table>
+<h2>ผลตรวจรอบนี้</h2><ul><li>Unity คอมไพล์ผ่าน ไม่มีข้อผิดพลาดคอมไพล์หรือ error ใหม่ใน Console</li><li>ตรวจใน Edit Mode พบ Dialog ครบ 10 ช่องตามลำดับ อ้างอิง Combat ครบฝั่งละ 3 แถว ภาพผู้นำครบ 13 ฝ่าย ไม่มี Script หาย และปุ่ม Dialog ผูกคำสั่งแล้ว</li><li>การอ้างอิงช่องสินค้าและช่องเรือของเมืองกับยุโรปยังครบจาก Week 10–11</li><li>ยังเว้นการทดสอบ Play Mode ไว้ตามคำขอ: ควรทดสอบผลชนะ/แพ้/เสมอ การสูญเสียผู้โดยสาร การพบหลายฝ่ายพร้อมกัน การตอบสนธิสัญญาระหว่าง AI เดิน ข้อจำกัด Pioneer และการไป–กลับยุโรปหลังเปลี่ยนระบบไดอะล็อก</li></ul>
+<p>รายงาน: <a href="Reports/scene-review.json">การเชื่อม Scene</a> · <a href="Reports/compile-status.json">ผลคอมไพล์</a> · <a href="../Week10_11/PlayGuide.html">คู่มือขนส่งและซื้อขาย Week 10–11</a></p>
+<small>อ้างอิงโครงสร้าง Canvas, RectTransform และ EventSystem จากเอกสาร uGUI ที่ติดตั้งในโปรเจกต์ ไม่มีการเพิ่มแพ็กเกจใหม่ใน Week 12</small></main></html>

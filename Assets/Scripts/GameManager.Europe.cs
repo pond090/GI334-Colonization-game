@@ -15,6 +15,7 @@ public partial class GameManager
         if (ship == null || ship.Faction != playerFaction) return;
         // This column is guaranteed ocean by GenerateAllHexes; preserve the existing ship and holds.
         Hex hex = allHexes[WIDTH - 2, Random.Range(0, HEIGHT)];
+        ship.UnitStatus = UnitStatus.None;
         ship.SetupPosition(hex); ship.transform.position = hex.Pos;
         ship.IsMoving = false; ship.TargetHex = null; ship.MovePoint = ship.MovePointMax;
         if (!hex.UnitsInHex.Contains(ship)) hex.UnitsInHex.Add(ship);

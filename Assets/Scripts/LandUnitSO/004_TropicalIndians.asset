@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 004_TropicalIndians
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Tropical Indians
+  price: 0
   landUnitType: 4
   strength: 2
   movePointMax: 3

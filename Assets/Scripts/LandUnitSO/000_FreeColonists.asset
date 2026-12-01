@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 000_FreeColonists
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Free Colonists
+  price: 500
   landUnitType: 0
   strength: 1
   movePointMax: 3

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 007_Fisherman
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Fishermen
+  price: 800
   landUnitType: 7
   strength: 1
   movePointMax: 3

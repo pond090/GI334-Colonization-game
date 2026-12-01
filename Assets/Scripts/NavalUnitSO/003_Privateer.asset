@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 003_Privateer
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Privateer
+  price: 2000
   navalUnitType: 3
   strength: 8
   movePointMax: 8

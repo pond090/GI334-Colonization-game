@@ -16,7 +16,9 @@ public enum UnitStatus
     Clearing,
     Building,
     WorkInField,
-    WorkInTown
+    WorkInTown,
+    Hidden,
+    ToBoard
 }
 
 public class Unit : MonoBehaviour, IPointerClickHandler
@@ -86,6 +88,29 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     [SerializeField]
     protected SpriteRenderer borderSprite;
 
+    [Header("Status")]
+    [SerializeField] protected SpriteRenderer statusSprite;
+    public SpriteRenderer StatusSprite => statusSprite;
+    [SerializeField] private Sprite[] statusSpritesList = new Sprite[3];
+    public Sprite[] StatusSpritesList => statusSpritesList;
+    public void ChangeStatusIcon()
+    {
+        if (statusSprite == null) return;
+        int index = unitStatus == UnitStatus.Clearing ? 0 : unitStatus == UnitStatus.Building ? 1 : -1;
+        bool show = index >= 0 && index < statusSpritesList.Length && statusSpritesList[index] != null;
+        statusSprite.gameObject.SetActive(show);
+        statusSprite.sprite = show ? statusSpritesList[index] : null;
+    }
+
+    [SerializeField] protected Unit targetUnit;
+    public Unit TargetUnit { get => targetUnit; set => targetUnit = value; }
+
+    public void AttackUnit(Hex target, Unit defender)
+    {
+        if (defender == null || target != defender.CurHex) return;
+        gameMgr.StartCombat(this, defender);
+    }
+
     [SerializeField]
     protected GameManager gameMgr;
 
@@ -104,9 +129,10 @@ public class Unit : MonoBehaviour, IPointerClickHandler
             MoveToHex();
         }
 
+        if (!gameMgr.PlayerTurn || Keyboard.current == null) return;
         if (Keyboard.current.enterKey.wasPressedThisFrame)
         {
-            if (this == gameMgr.CurUnit && curHex.HasTown)
+            if (this == gameMgr.CurUnit && curHex != null && curHex.HasTown)
             {
                 if (curHex.Town != null)
                     gameMgr.SetupCurrentTown(curHex.Town);
@@ -165,7 +191,7 @@ public class Unit : MonoBehaviour, IPointerClickHandler
                 if (faction == gameMgr.PlayerFaction)//same side unit
                     gameMgr.CurUnit.PrepareMoveToHex(curHex);
                 else//diff side unit
-                    Debug.Log($"{gameMgr.CurUnit} Attacks {unitName}");
+                    gameMgr.CurUnit.AttackUnit(curHex, this);
             }
         }
     }
@@ -173,7 +199,8 @@ public class Unit : MonoBehaviour, IPointerClickHandler
     public virtual void PrepareMoveToHex(Hex target) //Begin to move by RC or AI auto movement
     {
         if (curHex == null || target == null || isMoving || !gameMgr.CheckIfHexIsAdjacent(curHex, target)) return;
-        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown) return;
+        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown ||
+            unitStatus == UnitStatus.Building || unitStatus == UnitStatus.Clearing || unitStatus == UnitStatus.Hidden || unitStatus == UnitStatus.ToBoard) return;
         //Debug.Log($"MoveCost-{target.MoveCost}");
         //Debug.Log($"UnitMovementP-{movePoint}");
 

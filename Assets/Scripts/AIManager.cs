@@ -46,8 +46,10 @@ public class AIManager : MonoBehaviour
                 continue;
 
 
-            foreach (Unit unit in faction.Units)
+            foreach (Unit unit in faction.Units.ToArray())
             {
+                while (DialogManager.instance.IsOpen) yield return null;
+                if (unit == null || unit.CurHex == null) continue;
                 GameManager.instance.SelectAiUnit(unit);
 
                 if (unit.Visible)
@@ -58,9 +60,11 @@ public class AIManager : MonoBehaviour
                 //Debug.Log("Move");
                 AutoMoveToHex(unit);
 
+                while (unit != null && (unit.IsMoving || DialogManager.instance.IsOpen)) yield return null;
                 yield return new WaitForSeconds(0.1f);
             }
         }
+        while (DialogManager.instance.IsOpen) yield return null;
         GameManager.instance.GameTurn++;
         //New Turn Dialog and Focus on Player's unit
         Cursor.lockState = CursorLockMode.None;
@@ -73,8 +77,8 @@ public class AIManager : MonoBehaviour
 
     public void StartAITurn()
     {
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         StartCoroutine(EnemyUnitMoves());
     }
 }

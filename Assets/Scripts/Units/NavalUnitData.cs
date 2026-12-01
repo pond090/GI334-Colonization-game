@@ -4,6 +4,7 @@ using UnityEngine;
 public class NavalUnitData : ScriptableObject
 {
     public string unitName;
+    [Min(0)] public int price;
     public NavalUnitType navalUnitType;
     public int strength;
     public int movePointMax;

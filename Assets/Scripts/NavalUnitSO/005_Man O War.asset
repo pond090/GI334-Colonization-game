@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 005_Man O War
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Man O War
+  price: 10000
   navalUnitType: 5
   strength: 24
   movePointMax: 6

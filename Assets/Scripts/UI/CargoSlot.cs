@@ -24,6 +24,12 @@ public class CargoSlot : MonoBehaviour, IDropHandler
     {
         var drag = productImage.GetComponent<CargoDrag>();
         if (drag != null && drag.IsDragging) return;
+        LandUnit passenger = ship == null ? null : ship.GetPassengerInHold(holdId);
+        if (passenger != null)
+        {
+            productImage.enabled = true; productImage.sprite = passenger.UnitSprite.sprite; productImage.raycastTarget = false;
+            quantityText.text = "Passenger"; return;
+        }
         Cargo cargo = ship == null ? null : ship.GetCargo(holdId);
         bool hasCargo = cargo != null && cargo.Quantity > 0;
         productImage.enabled = hasCargo;

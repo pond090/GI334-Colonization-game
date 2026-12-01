@@ -47,6 +47,9 @@ public class LandUnit : Unit
     private bool hasHorse = false;
     public bool HasHorse { get { return hasHorse; } set { hasHorse = value; } }
 
+    [SerializeField] private int transportHold = -1;
+    public int TransportHold { get => transportHold; set => transportHold = value; }
+
     [SerializeField]
     private NavalUnit transportShip;
     public NavalUnit TransportShip { get { return transportShip; } set { transportShip = value; } }
@@ -62,6 +65,7 @@ public class LandUnit : Unit
     {
         if (UIManager.instance != null && UIManager.instance.IsWorldInputBlocked) return;
         base.Update();
+        if (!gameMgr.PlayerTurn || Keyboard.current == null) return;
 
         if (Keyboard.current.bKey.wasPressedThisFrame)
         {
@@ -110,61 +114,38 @@ public class LandUnit : Unit
         unitStatus = UnitStatus.None;
         gameObject.transform.parent = faction.UnitParent.transform;
         transportShip.Passengers.Remove(this);
+        transportHold = -1;
         transportShip = null;
     }
 
+    private bool CanDoPioneerWork => gameMgr.PlayerTurn && faction == gameMgr.PlayerFaction && curHex != null && !isMoving &&
+        landUnitType == LandUnitType.HardyPioneers && unitStatus == UnitStatus.None &&
+        !UIManager.instance.IsWorldInputBlocked;
     public void ClearingLand()
     {
-        if (unitStatus == UnitStatus.Clearing)
-            return;
-
-        if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains
-            || curHex.HexType == HexType.Hills || !curHex.HasForest)
-        {
-            //warning has to be cleared land
-            Debug.Log("Must be on Forest");
-        }
-        else if (toolsNum < 20)
-        {
-            //warning not enough tools
-            Debug.Log("Not enough tools");
-        }
-        else
-        {
-            unitStatus = UnitStatus.Clearing;
-            toolsNum -= 20;
-        }
+        if (!CanDoPioneerWork) return;
+        if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains || curHex.HexType == HexType.Hills || !curHex.HasForest)
+            DialogManager.instance.ShowColonyMustBeForest();
+        else if (toolsNum < 20) DialogManager.instance.ShowColonyNotEnoughToolsText(toolsNum);
+        else { unitStatus = UnitStatus.Clearing; toolsNum -= 20; }
     }
-
     public void BuildSettlement()
     {
-        if (unitStatus == UnitStatus.Building || curHex.HasTown)
-            return;
-
-        Debug.Log("Build Settlement");
-
+        if (!CanDoPioneerWork || curHex.HasTown) return;
         if (curHex.HexType == HexType.Ocean || curHex.HexType == HexType.Mountains || curHex.HasForest)
-        {
-            //warning has to be cleared land
-            Debug.Log("Must be on Cleared Land");
-        }
-        else if (toolsNum < 20)
-        {
-            //warning not enough tools
-            Debug.Log("Not enough tools");
-        }
-        else
-        {
-            unitStatus = UnitStatus.Building;
-            toolsNum -= 20;
-        }
+            DialogManager.instance.ShowColonyClearLandText();
+        else if (toolsNum < 20) DialogManager.instance.ShowColonyNotEnoughToolsText(toolsNum);
+        else if (gameMgr.CheckIfAroundHexHasTown(curHex)) DialogManager.instance.ShowColonyHasOtherTownAround();
+        else { unitStatus = UnitStatus.Building; toolsNum -= 20; }
     }
 
     public override void PrepareMoveToHex(Hex targetHex) //Begin to move by RC or AI auto movement
     {
-        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown) return;
+        if (unitStatus == UnitStatus.WorkInField || unitStatus == UnitStatus.WorkInTown ||
+            unitStatus == UnitStatus.Building || unitStatus == UnitStatus.Clearing || unitStatus == UnitStatus.Hidden || unitStatus == UnitStatus.ToBoard) return;
         if (targetHex == null || isMoving || movePoint < targetHex.MoveCost ||
             !gameMgr.CheckIfHexIsAdjacent(curHex, targetHex)) return;
+        if (unitStatus == UnitStatus.OnBoard && targetHex.HexType == HexType.Ocean) return;
         //Debug.Log($"{unitName}:walks");
 
         if (targetHex.HexType != HexType.Ocean)
@@ -174,7 +155,7 @@ public class LandUnit : Unit
             if (isMoving && unitStatus == UnitStatus.OnBoard)
                 MakeLandFall();
         }
-        else if (gameMgr.CheckIfHexHasOurShipToBoard(targetHex))
+        else if (gameMgr.CheckIfHexHasOurShipToBoard(targetHex, faction))
         {
             base.PrepareMoveToHex(targetHex);
         }
@@ -182,22 +163,27 @@ public class LandUnit : Unit
 
     public void BoardingShip(NavalUnit ship)
     {
-        if (!ship.Passengers.Contains(this)) ship.Passengers.Add(this);
-        transportShip = ship;
-        gameObject.transform.parent = ship.PassengerParent.transform;
-        unitStatus = UnitStatus.OnBoard;
+        if (ship != null) ship.TryBoardPassenger(this);
     }
 
     protected override void StayOnHex(Hex hex)
     {
+        NavalUnit ship = hex.HexType == HexType.Ocean ? gameMgr.CheckIfHexHasOurShipToBoard(hex, faction) : null;
+        if (hex.HexType == HexType.Ocean && ship == null)
+        {
+            // A berth can fill while this unit is walking; keep the unit safely on its previous hex.
+            isMoving = false; targetHex = null;
+            movePoint = Mathf.Min(movePointMax, movePoint + hex.MoveCost);
+            transform.position = curHex.Pos; CurPos = curHex.Pos;
+            return;
+        }
         base.StayOnHex(hex);
+        gameMgr.CheckUnmetFaction(this);
 
         if (hex.HexType != HexType.Ocean)
             return;
 
         //Check again if this ship can be boarded
-        NavalUnit ship = gameMgr.CheckIfHexHasOurShipToBoard(hex);
-
         if (ship != null)
             BoardingShip(ship);
     }

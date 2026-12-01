@@ -9,6 +9,8 @@ public class EuropeManager : MonoBehaviour
     [SerializeField] private List<ShipInTransit> shipsFromEurope = new List<ShipInTransit>();
     [SerializeField] private List<NavalUnit> shipsInEurope = new List<NavalUnit>();
     [SerializeField] private EUStock[] europeStocks = new EUStock[16];
+    [SerializeField] private List<LandUnit> landUnitsInEurope = new List<LandUnit>();
+    public List<LandUnit> LandUnitsInEurope => landUnitsInEurope;
     [SerializeField] private NavalUnit curShip;
     public List<ShipInTransit> ShipsToEurope => shipsToEurope;
     public List<ShipInTransit> ShipsFromEurope => shipsFromEurope;
@@ -57,8 +59,9 @@ public class EuropeManager : MonoBehaviour
     }
     public void AllowToGoToNewWorld(NavalUnit ship)
     {
-        if (!IsDocked(ship) || !GameManager.instance.PlayerTurn || !UIManager.instance.IsEuropeOpen) return;
+        if (!IsDocked(ship) || !GameManager.instance.PlayerTurn || !UIManager.instance.IsEuropeOpen || UIManager.instance.IsEuropeSubpanelOpen) return;
         UIManager.instance.CancelAllProductDrags();
+        CheckIfPassengerInEuropeReadyToBoardShip(ship);
         shipsInEurope.Remove(ship);
         shipsFromEurope.Add(new ShipInTransit(ship, EUROPE_DISTANCE));
         UIManager.instance.RefreshEurope();
@@ -70,6 +73,12 @@ public class EuropeManager : MonoBehaviour
             var voyage = shipsToEurope[i];
             if (voyage.Ship == null) { shipsToEurope.RemoveAt(i); continue; }
             if (voyage.TurnLeft > 1) { voyage.TurnLeft--; continue; }
+            foreach (LandUnit unit in new List<LandUnit>(voyage.Ship.Passengers))
+            {
+                voyage.Ship.DisembarkPassenger(unit, null);
+                if (!landUnitsInEurope.Contains(unit)) landUnitsInEurope.Add(unit);
+            }
+            voyage.Ship.UnitStatus = UnitStatus.Hidden;
             shipsInEurope.Add(voyage.Ship); shipsToEurope.RemoveAt(i);
         }
         for (int i = shipsFromEurope.Count - 1; i >= 0; i--)
@@ -102,6 +111,15 @@ public class EuropeManager : MonoBehaviour
         stock.Quantity += amount;
         GameManager.instance.PlayerFaction.Money += amount * stock.BidPrice;
         return amount;
+    }
+    public void CheckIfPassengerInEuropeReadyToBoardShip(NavalUnit ship)
+    {
+        if (!IsDocked(ship)) return;
+        foreach (LandUnit unit in new List<LandUnit>(landUnitsInEurope))
+        {
+            if (!ship.HasFreeHold) break;
+            if (unit != null && unit.UnitStatus == UnitStatus.ToBoard && ship.TryBoardPassenger(unit)) landUnitsInEurope.Remove(unit);
+        }
     }
     public void UpdateEuropePrice(int id, int increment) { europeStocks[id].UpdatePrice(increment); }
 }

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 010_Ore Miners
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Ore Miners
+  price: 1000
   landUnitType: 10
   strength: 1
   movePointMax: 3

@@ -30,12 +30,13 @@ public partial class UIManager
     public void ToggleEuropePanel(bool show)
     {
         if (show && (!GameManager.instance.PlayerTurn || (DialogManager.instance != null && DialogManager.instance.IsOpen))) return;
+        CloseEuropeSubpanels();
         CancelAllProductDrags();
         foreach (ShipDrag d in GetComponentsInChildren<ShipDrag>(true)) d.CancelDrag();
         if (show && IsTownOpen) ToggleTownPanel(false);
         europePanel.SetActive(show);
         if (show) RefreshEurope();
-        else { ClearEuropeIcons(); selectedShip = null; }
+        else { ClearEuropeIcons(); ClearWaitingEuropeIcons(); selectedShip = null; }
     }
     public void OpenEurope() => ToggleEuropePanel(true);
     public void CloseEurope() => ToggleEuropePanel(false);
@@ -56,6 +57,7 @@ public partial class UIManager
         if (!eu.IsDocked(selectedShip)) selectedShip = eu.ShipsInEurope.Count == 0 ? null : eu.ShipsInEurope[0];
         for (int i = 0; i < stockSlotsEurope.Length; i++) stockSlotsEurope[i].StockInitEurope(i);
         SetupEuropeCargo(selectedShip);
+        SetupUnitDragInEuropePort();
         europeTurnText.text = $"YEAR {GameManager.instance.Year}  |  TURN {GameManager.instance.GameTurn}";
         UpdateMoneyText();
     }
@@ -92,12 +94,13 @@ public partial class UIManager
         if (player == null) return;
         if (moneyText != null) moneyText.text = $"GOLD  {player.Money:N0}";
         if (moneyEuropeText != null) moneyEuropeText.text = $"GOLD  {player.Money:N0}";
+        RefreshPurchaseOptions();
     }
     public void UpdateMoneyEuropeText() => UpdateMoneyText();
     public bool CanAccessCargo(NavalUnit ship, bool europe, Town town)
     {
         if (ship == null || ship.IsMoving || ship.Faction != GameManager.instance.PlayerFaction || !GameManager.instance.PlayerTurn) return false;
-        return europe ? IsEuropeOpen && EuropeManager.instance.IsDocked(ship) : IsTownOpen && town != null &&
+        return europe ? IsEuropeOpen && !IsEuropeSubpanelOpen && EuropeManager.instance.IsDocked(ship) : IsTownOpen && town != null &&
             GameManager.instance.CurTown == town && ship.CurHex == town.CurHex && ship.Faction == town.Faction;
     }
 }

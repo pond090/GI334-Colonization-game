@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 008_Lumberjack
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Lumberjacks
+  price: 1000
   landUnitType: 8
   strength: 1
   movePointMax: 3

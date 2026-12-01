@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 001_VeteranSoldiers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Veteran Soldiers
+  price: 1500
   landUnitType: 1
   strength: 2
   movePointMax: 3

@@ -123,6 +123,7 @@ public partial class GameManager : MonoBehaviour
         GenerateAllEuropeanExplorerUnits();
         GenerateAllNativeTowns();
         GenerateAllNativeUnits();
+        ShowFirstKingDialogText();
     }
 
     // Update is called once per frame
@@ -398,7 +399,7 @@ public partial class GameManager : MonoBehaviour
         obj.SetActive(false);
 
         faction.Units.Add(unit);
-        ship.Passengers.Add(unit);
+        ship.TryBoardPassenger(unit);
         hex.UnitsInHex.Add(unit);
     }
 
@@ -573,6 +574,8 @@ public partial class GameManager : MonoBehaviour
 
         Debug.Log("End Turn");
         playerTurn = false;
+        year++;
+        DialogManager.instance.ToggleAiMoveDialog(true);
         AIManager.instance.StartAITurn();
     }
 
@@ -592,8 +595,8 @@ public partial class GameManager : MonoBehaviour
     {
         if (playerTurn) return;
         AccumulateStockAllTowns();
-        year++;
         EuropeManager.instance.UpdateShipInTransitTurn();
+        DialogManager.instance.ToggleAiMoveDialog(false);
         playerTurn = true;
         SelectPlayerFirstUnit();
     }
@@ -605,14 +608,15 @@ public partial class GameManager : MonoBehaviour
                 other.gameObject.SetActive(false);
     }
 
-    public NavalUnit CheckIfHexHasOurShipToBoard(Hex hex)
+    public NavalUnit CheckIfHexHasOurShipToBoard(Hex hex, Faction forFaction = null)
     {
+        if (forFaction == null) forFaction = playerFaction;
         foreach (Unit unit in hex.UnitsInHex)
         {
-            if (unit.UnitType == UnitType.Naval && unit.Faction == playerFaction)
+            if (unit.UnitType == UnitType.Naval && unit.Faction == forFaction)
             {
                 NavalUnit ship = (NavalUnit)unit;
-                if (ship.Passengers.Count < ship.CargoHoldNum)
+                if (ship.HasFreeHold)
                     return ship;
             }
         }

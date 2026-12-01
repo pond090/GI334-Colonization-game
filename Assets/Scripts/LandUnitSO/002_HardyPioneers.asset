@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 002_HardyPioneers
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Hardy Pioneers
+  price: 1000
   landUnitType: 2
   strength: 2
   movePointMax: 3

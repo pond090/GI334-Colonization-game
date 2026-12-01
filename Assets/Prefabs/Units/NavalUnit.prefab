@@ -202,10 +202,17 @@ MonoBehaviour:
   unitSprite: {fileID: 6638646053682593989}
   flagSprite: {fileID: 4095814840629939599}
   borderSprite: {fileID: 3643230956228529744}
+  statusSprite: {fileID: 0}
+  statusSpritesList:
+  - {fileID: 21300000, guid: dcc12dc46ce2ca44bb6675333b890c32, type: 3}
+  - {fileID: 21300000, guid: 3aec28d904429dc489e7ebf8b4d64854, type: 3}
+  - {fileID: 21300000, guid: f3c947845be09ef4695326b2ba9f2dc9, type: 3}
+  targetUnit: {fileID: 0}
   gameMgr: {fileID: 0}
   navalUnitType: 0
   armed: 0
   cargoHoldNum: 0
+  cargoList: []
   passengers: []
   passengerParent: {fileID: 4793261331611385327}
 --- !u!1 &4793261331611385327

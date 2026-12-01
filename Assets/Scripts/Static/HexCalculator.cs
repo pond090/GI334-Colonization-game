@@ -106,4 +106,23 @@ public static class HexCalculator
         }
         return hexArray;
     }
+    public static Faction CheckNeverMetFaction(Hex[,] hexes, Unit unit)
+    {
+        if (unit == null || unit.CurHex == null) return null;
+        foreach (Hex hex in GetHexAround(hexes, unit.CurHex))
+            foreach (Unit other in hex.UnitsInHex)
+                if (other != null && other.Faction != unit.Faction && !other.Faction.MetByPlayer) return other.Faction;
+        return null;
+    }
+    public static Faction UnMetFactionCheckForPlayer(Hex[,] hexes, Unit unit)
+    {
+        if (unit == null || unit.CurHex == null || unit.Faction.MetByPlayer) return null;
+        foreach (Hex hex in GetHexAround(hexes, unit.CurHex))
+        {
+            if (hex.HasTown && hex.Town != null && hex.Town.Faction == GameManager.instance.PlayerFaction) return unit.Faction;
+            foreach (Unit other in hex.UnitsInHex)
+                if (other != null && other.Faction == GameManager.instance.PlayerFaction) return unit.Faction;
+        }
+        return null;
+    }
 }

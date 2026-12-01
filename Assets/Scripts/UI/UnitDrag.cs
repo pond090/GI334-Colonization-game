@@ -3,10 +3,36 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 
-public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
+    [SerializeField] private UnityEngine.UI.Image statusIcon;
+    private bool dragging, restorePending;
+    public bool IsDragging => dragging;
+    public void CheckStatusIcon()
+    {
+        if (statusIcon == null || landUnit == null) return;
+        var sprites = landUnit.StatusSpritesList;
+        bool show = landUnit.UnitStatus == UnitStatus.ToBoard && sprites != null && sprites.Length > 2 && sprites[2] != null;
+        statusIcon.gameObject.SetActive(show); if (show) statusIcon.sprite = sprites[2];
+    }
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button == PointerEventData.InputButton.Right) UIManager.instance.OpenUnitOrders(this);
+    }
+    public void CancelDrag()
+    {
+        if (!dragging) return; dragging = false; RestoreVisual();
+    }
+    private void OnDisable() { if (dragging) { dragging = false; restorePending = true; } }
+    private void LateUpdate() { if (restorePending) RestoreVisual(); }
+    private void RestoreVisual()
+    {
+        if (iconParent != null) { transform.SetParent(iconParent, false); transform.localPosition = Vector3.zero; }
+        unitImage.raycastTarget = true; restorePending = false;
+    }
+
     [SerializeField]
-    private Image unitImage;
+    private UnityEngine.UI.Image unitImage;
 
     [SerializeField]
     private LandUnit landUnit;
@@ -35,10 +61,14 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
     {
         unitImage.sprite = landUnit.UnitSprite.sprite;
         this.landUnit = landUnit;
+        iconParent = transform.parent; CheckStatusIcon();
     }
 
     public void OnBeginDrag(PointerEventData eventData)
     {
+        if (eventData.button != PointerEventData.InputButton.Left || !UIManager.instance.IsTownOpen || UIManager.instance.IsOrderOpen ||
+            landUnit == null || landUnit.UnitStatus == UnitStatus.ToBoard || !GameManager.instance.PlayerTurn) return;
+        dragging = true;
         iconParent = transform.parent;
         transform.SetParent(transform.root);
         transform.SetAsLastSibling();
@@ -47,14 +77,12 @@ public class UnitDrag : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDrag
 
     public void OnDrag(PointerEventData eventData)
     {
-        transform.position = eventData.position;
+        if (dragging) transform.position = eventData.position;
     }
 
     public void OnEndDrag(PointerEventData eventData)
     {
-        transform.SetParent(iconParent);
-        transform.localPosition = Vector3.zero;
-        unitImage.raycastTarget = true;
+        CancelDrag();
     }
 
     public void QuitOldTerrainSlot()

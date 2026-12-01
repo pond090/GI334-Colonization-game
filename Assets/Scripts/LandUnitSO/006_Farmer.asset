@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 006_Farmer
   m_EditorClassIdentifier: Assembly-CSharp::LandUnitData
   unitName: Farmers
+  price: 800
   landUnitType: 6
   strength: 1
   movePointMax: 3

@@ -13,6 +13,7 @@ MonoBehaviour:
   m_Name: 001_Merchantman
   m_EditorClassIdentifier: Assembly-CSharp::NavalUnitData
   unitName: Merchantman
+  price: 2000
   navalUnitType: 1
   strength: 6
   movePointMax: 5
